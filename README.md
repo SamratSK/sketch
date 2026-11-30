@@ -45,7 +45,7 @@ Exit status: 0 ok, 1 compile error, 2 runtime error, 64 usage.
 |---|---|
 | Lexical analysis | `lexer.ts` |
 | Syntax analysis (grammar: `docs/grammar.md`) | `parser.ts`, `ast.ts` |
-| Semantic analysis and symbol table | `checker.ts`, `symbols.ts` |
+| Semantic analysis and symbol table | `checker.ts`, `assigned.ts`, `symbols.ts` |
 | Three-address code | `tacgen.ts`, `tac.ts` |
 | Optimization | `optimizer.ts` |
 | Target code | `codegen.ts`, `code.ts` |
@@ -103,7 +103,9 @@ The web page lists every built-in function. The grammar is in
 - Files are chosen on the page; saved files are offered as downloads.
 - Lists use one set of methods: `IntList` is `ArrayList<int>`.
 - Not included: 3D, shaders, `PShape`, JSON, XML, tables, exceptions,
-  interfaces, `import`, threads, window functions, `long`, static fields.
+  interfaces, `import`, threads, window functions, `long`, static fields,
+  `do`-`while`, `Object`, nested classes, casts to a class, the `f` suffix on
+  numbers.
 - `bezierDetail()`, `curveDetail()`, `smooth()` and `noSmooth()` do nothing.
 - `blendMode()` has no `SUBTRACT` or `REPLACE` (`blend()` has both).
 

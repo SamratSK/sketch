@@ -1,4 +1,5 @@
 // Runs the compiler phases in order and keeps what each one produced.
+import { checkAssigned } from "./assigned.ts";
 import type { Program } from "./ast.ts";
 import { type Checked, check } from "./checker.ts";
 import type { CodeProgram } from "./code.ts";
@@ -42,6 +43,8 @@ export function compile(source: string, options: { optimize: boolean }): Compila
 
   addLibrary(ast, tokens);
   result.checked = check(ast, diagnostics);
+  // Flow analysis needs every name resolved, so it runs on correct programs only.
+  if (!diagnostics.hasErrors) checkAssigned(result.checked, diagnostics);
   if (diagnostics.hasErrors) return result;
 
   result.tac = generateTac(result.checked);

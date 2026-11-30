@@ -1,0 +1,6 @@
+semantic error at 2:9: cannot assign int to boolean 'b'
+    boolean b = a + 2;
+            ^
+semantic error at 3:1: 'c' is not declared
+    c = 3;
+    ^

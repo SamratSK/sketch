@@ -1,0 +1,6 @@
+lexical error at 2:11: unknown character '@'
+    int b = a @ 2;
+              ^
+syntax error at 2:13: expected ';' but found '2'
+    int b = a @ 2;
+                ^

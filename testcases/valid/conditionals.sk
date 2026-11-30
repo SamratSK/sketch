@@ -1,0 +1,11 @@
+int mark = 72;
+if (mark >= 90) {
+  println(1);
+} else if (mark >= 60) {
+  println(2);
+} else {
+  println(3);
+}
+boolean ok = mark > 50 && !(mark == 100);
+println(ok);
+println(false || mark != 72);

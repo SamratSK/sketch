@@ -1,0 +1,9 @@
+size(60, 40);
+background(0);
+noStroke();
+fill(#4CAF7C);
+rect(5, 5, 10, 10);
+circle(30, 20, 8);
+stroke(255);
+strokeWeight(2);
+line(0, 0, 60, 40);

@@ -1,0 +1,6 @@
+// The example program from the assignment brief.
+int a;
+int b;
+a = 10;
+b = a + 20 * 2;
+print(b);

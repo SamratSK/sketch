@@ -1,0 +1,5 @@
+size 60 40
+clear #FF000000
+rect 5 5 10 10 #FF4CAF7C none 1
+ellipse 30 20 8 8 #FF4CAF7C none 1
+line 0 0 60 40 #FFFFFFFF 2

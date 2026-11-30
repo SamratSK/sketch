@@ -1,6 +1,8 @@
 // Command-line entry. Run `bun run sketch` with no arguments for the usage.
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { renderDiagnostic, sourceLines } from "./compiler/diagnostics.ts";
+import { dumps, type Phase } from "./compiler/dump.ts";
 import { compile } from "./compiler/pipeline.ts";
 import { RuntimeError } from "./compiler/vm.ts";
 import { Painter } from "./runtime/painter.ts";
@@ -10,7 +12,19 @@ import { start } from "./runtime/runner.ts";
 /** `stdin` is only called if the program reads input, so nothing waits needlessly. */
 export type Io = { out(text: string): void; err(text: string): void; stdin(): string };
 
-const USAGE = "usage: bun run sketch <file.sk> [-O0] [--frames N] [--draw]\n";
+const USAGE = `usage: bun run sketch <file.sk> [flags]
+  --tokens --ast --symbols --tac --opt --asm   print that phase
+  --all          write every phase to outputs/<name>/
+  --no-run       compile only
+  -O0            do not optimize
+  --frames N     number of draw() calls (default 1)
+  --draw         print the drawing calls
+`;
+
+const PHASE_FLAGS: Record<string, Phase> = {
+  "--tokens": "tokens", "--ast": "ast", "--symbols": "symbols", "--tac": "tac", "--opt": "optimized", "--asm": "asm",
+};
+const FLAGS = [...Object.keys(PHASE_FLAGS), "--all", "--no-run", "-O0", "--draw"];
 
 export function main(argv: string[], io: Io): number {
   const args = [...argv];
@@ -24,7 +38,7 @@ export function main(argv: string[], io: Io): number {
     }
   }
   const file = args.find((a) => !a.startsWith("-"));
-  if (!file) {
+  if (!file || args.some((a) => a !== file && !FLAGS.includes(a))) {
     io.err(USAGE);
     return 64;
   }
@@ -37,10 +51,21 @@ export function main(argv: string[], io: Io): number {
   }
 
   const result = compile(source, { optimize: !args.includes("-O0") });
+  const phases = dumps(result);
+  for (const [flag, phase] of Object.entries(PHASE_FLAGS)) {
+    if (args.includes(flag) && phases[phase]) io.out(`== ${phase} ==\n${phases[phase]}`);
+  }
+  if (args.includes("--all")) {
+    const folder = join("outputs", basename(file, ".sk"));
+    mkdirSync(folder, { recursive: true });
+    // Stages that were not reached are written empty, so old results never linger.
+    for (const [phase, text] of Object.entries(phases)) writeFileSync(join(folder, `${phase}.txt`), text);
+  }
   if (!result.code) {
     io.err(result.diagnostics.render(source));
     return 1;
   }
+  if (args.includes("--no-run")) return 0;
 
   const reads = result.code.functions.some((f) => f.code.some((i) => i.builtin?.name.startsWith("read")));
   const input = reads ? io.stdin().split(/\r?\n/).filter((line) => line.trim() !== "") : [];

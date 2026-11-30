@@ -1,0 +1,3 @@
+int a = 1;
+boolean b = a + 2;
+c = 3;

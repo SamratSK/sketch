@@ -1,7 +1,8 @@
 // The one table of built-in functions. Adding a built-in means adding one entry.
 import type { Type } from "./ast.ts";
 import type { Pos } from "./diagnostics.ts";
-import type { Env } from "./env.ts";
+import { type Env, RuntimeError } from "./env.ts";
+import { formatValue, toInt } from "./op.ts";
 
 export type Impl = (env: Env, args: number[], pos: Pos) => number;
 export type Builtin = { name: string; params: Type[]; result: Type; graphics: boolean; impl: Impl };
@@ -18,21 +19,43 @@ function define(graphics: boolean, name: string, params: Type[], result: Type = 
   table.set(name, list);
 }
 
+const channel = (v: number) => Math.max(0, Math.min(255, toInt(v)));
+
+/** Packs channels into a signed 32-bit ARGB value. */
+export function packColor(r: number, g: number, b: number, a = 255): number {
+  return (channel(a) << 24) | (channel(r) << 16) | (channel(g) << 8) | channel(b);
+}
+
+function readLine(env: Env, pos: Pos, what: string, pattern: RegExp): number {
+  const line = env.input.shift();
+  if (line === undefined) throw new RuntimeError(`no more input to read ${what}`, pos);
+  const text = line.trim();
+  if (!pattern.test(text)) throw new RuntimeError(`'${text}' is not ${what}`, pos);
+  return Number(text);
+}
+
 // Console and conversions.
 for (const type of ["int", "float", "boolean", "color"] as Type[]) {
-  define(false, "print", [type]);
-  define(false, "println", [type]);
+  define(false, "print", [type], "void", (env, [v]) => (env.out(formatValue(type, v!)), 0));
+  define(false, "println", [type], "void", (env, [v]) => (env.out(formatValue(type, v!) + "\n"), 0));
 }
-define(false, "println", []);
-define(false, "readInt", [], "int");
-define(false, "readFloat", [], "float");
+define(false, "println", [], "void", (env) => (env.out("\n"), 0));
+define(false, "readInt", [], "int", (env, _, pos) => {
+  const value = readLine(env, pos, "a whole number", /^[+-]?\d+$/);
+  if (value < -2147483648 || value > 2147483647) throw new RuntimeError(`${value} does not fit in an int`, pos);
+  return value | 0;
+});
+define(false, "readFloat", [], "float", (env, _, pos) =>
+  Math.fround(readLine(env, pos, "a number", /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/)),
+);
+// int() and float() become unary operations in TacGen, so they are never called.
 define(false, "int", ["float"], "int");
 define(false, "int", ["int"], "int");
 define(false, "float", ["int"], "float");
 define(false, "float", ["float"], "float");
-define(false, "color", ["float"], "color");
-define(false, "color", ["float", "float", "float"], "color");
-define(false, "color", ["float", "float", "float", "float"], "color");
+define(false, "color", ["float"], "color", (_, [v]) => packColor(v!, v!, v!));
+define(false, "color", ["float", "float", "float"], "color", (_, [r, g, b]) => packColor(r!, g!, b!));
+define(false, "color", ["float", "float", "float", "float"], "color", (_, [r, g, b, a]) => packColor(r!, g!, b!, a!));
 
 // Graphics.
 define(true, "size", ["int", "int"]);

@@ -1,8 +1,11 @@
+import { expect } from "bun:test";
 import { check } from "../compiler/checker.ts";
 import { Diagnostics } from "../compiler/diagnostics.ts";
 import { lex } from "../compiler/lexer.ts";
 import { parse } from "../compiler/parser.ts";
+import { compile } from "../compiler/pipeline.ts";
 import { generateTac } from "../compiler/tacgen.ts";
+import { Vm } from "../compiler/vm.ts";
 
 export function parseSource(source: string, diags = new Diagnostics()) {
   return parse(lex(source, diags), diags);
@@ -13,4 +16,14 @@ export function tac(source: string) {
   const checked = check(parseSource(source, diags), diags);
   if (diags.hasErrors) throw new Error(diags.render(source));
   return generateTac(checked);
+}
+
+/** Compiles and runs top-level statements, returning what was printed. */
+export function run(source: string, optimize = false, stdin = ""): string {
+  const result = compile(source, { optimize });
+  expect(result.diagnostics.items).toEqual([]);
+  let printed = "";
+  const vm = new Vm(result.code!, { out: (text) => void (printed += text), input: stdin.split("\n").filter((l) => l !== "") });
+  vm.run("<init>");
+  return printed;
 }

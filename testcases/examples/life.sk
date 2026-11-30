@@ -1,0 +1,58 @@
+// Conway's Game of Life. Drag to add cells, press a key to start again.
+final int CELL = 8;
+final int COLUMNS = 60;
+final int ROWS = 45;
+boolean[][] cells = new boolean[COLUMNS][ROWS];
+
+void setup() {
+  size(480, 360);
+  frameRate(15);
+  noStroke();
+  scatter();
+}
+
+void scatter() {
+  for (int x = 0; x < COLUMNS; x++) {
+    for (int y = 0; y < ROWS; y++) {
+      cells[x][y] = random(1) < 0.25;
+    }
+  }
+}
+
+int neighbours(int x, int y) {
+  int count = 0;
+  for (int dx = -1; dx <= 1; dx++) {
+    for (int dy = -1; dy <= 1; dy++) {
+      if ((dx != 0 || dy != 0) && cells[(x + dx + COLUMNS) % COLUMNS][(y + dy + ROWS) % ROWS]) {
+        count++;
+      }
+    }
+  }
+  return count;
+}
+
+void draw() {
+  background(26);
+  boolean[][] next = new boolean[COLUMNS][ROWS];
+  fill(76, 175, 124);
+  for (int x = 0; x < COLUMNS; x++) {
+    for (int y = 0; y < ROWS; y++) {
+      if (cells[x][y]) {
+        rect(x * CELL, y * CELL, CELL - 1, CELL - 1);
+      }
+      int n = neighbours(x, y);
+      next[x][y] = n == 3 || (n == 2 && cells[x][y]);
+    }
+  }
+  cells = next;
+}
+
+void mouseDragged() {
+  int x = constrain(mouseX / CELL, 0, COLUMNS - 1);
+  int y = constrain(mouseY / CELL, 0, ROWS - 1);
+  cells[x][y] = true;
+}
+
+void keyPressed() {
+  scatter();
+}

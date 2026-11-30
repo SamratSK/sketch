@@ -4,7 +4,9 @@ import type { Pos } from "../diagnostics.ts";
 import { RuntimeError } from "../env.ts";
 import { toInt } from "../op.ts";
 import { defaultValue, elementOf, splitGeneric, type Type } from "../types.ts";
-import { define, method } from "./registry.ts";
+import { define, method, group } from "./registry.ts";
+
+group("Arrays, lists and maps");
 
 export const MAX_ELEMENTS = 10_000_000;
 const flag = (b: boolean) => (b ? 1 : 0);

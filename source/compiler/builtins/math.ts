@@ -2,7 +2,9 @@
 import { RuntimeError } from "../env.ts";
 import { toInt } from "../op.ts";
 import type { Type } from "../types.ts";
-import { constant, define } from "./registry.ts";
+import { constant, define, group } from "./registry.ts";
+
+group("Math, random and noise");
 
 const f = Math.fround;
 

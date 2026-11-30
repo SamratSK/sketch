@@ -1,0 +1,50 @@
+// A fountain of particles: classes, PVector and ArrayList.
+ArrayList<Particle> particles = new ArrayList<Particle>();
+
+class Particle {
+  PVector position;
+  PVector velocity;
+  float life = 255;
+
+  Particle(float x, float y) {
+    position = new PVector(x, y);
+    velocity = new PVector(random(-1.5, 1.5), random(-6, -3));
+  }
+
+  void update() {
+    velocity.add(0, 0.12);   // gravity
+    position.add(velocity);
+    life -= 3;
+  }
+
+  void show() {
+    fill(76, 175, 124, life);
+    circle(position.x, position.y, 4 + life / 40);
+  }
+
+  boolean dead() {
+    return life <= 0;
+  }
+}
+
+void setup() {
+  size(480, 360);
+  noStroke();
+}
+
+void draw() {
+  background(26);
+  for (int i = 0; i < 4; i++) {
+    particles.add(new Particle(width / 2, height - 20));
+  }
+  for (int i = particles.size() - 1; i >= 0; i--) {
+    Particle p = particles.get(i);
+    p.update();
+    p.show();
+    if (p.dead()) {
+      particles.remove(i);
+    }
+  }
+  fill(232);
+  text("particles: " + particles.size(), 12, 20);
+}

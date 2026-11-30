@@ -9,7 +9,11 @@ import { RuntimeError } from "../env.ts";
 import { conversionCost, elementOf, isArray, splitGeneric, type Type } from "../types.ts";
 
 export type Impl = (env: Env, args: any[], pos: Pos, fn: Builtin) => any;
-export type Builtin = { name: string; params: Type[]; result: Type; graphics: boolean; impl: Impl };
+export type Builtin = { name: string; params: Type[]; result: Type; graphics: boolean; impl: Impl; group?: string };
+
+let currentGroup = "";
+/** Names the reference section that the following definitions belong to. */
+export const group = (name: string) => void (currentGroup = name);
 
 const table = new Map<string, Builtin[]>();
 
@@ -34,7 +38,7 @@ export const variables = new Map<string, Builtin>();
 
 export function define(name: string, params: Type[], result: Type, impl: Impl, graphics = false): void {
   const list = table.get(name) ?? [];
-  list.push({ name, params, result, graphics, impl });
+  list.push({ name, params, result, graphics, impl, group: currentGroup });
   table.set(name, list);
 }
 

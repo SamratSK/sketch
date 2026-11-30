@@ -8,7 +8,9 @@ import type { Pos } from "../diagnostics.ts";
 import { type Env, RuntimeError } from "../env.ts";
 import { formatValue } from "../op.ts";
 import type { Type } from "../types.ts";
-import { constant, define, method, variable } from "./registry.ts";
+import { constant, define, method, variable, group } from "./registry.ts";
+
+group("Drawing, colour, transforms and text");
 
 for (const [name, value] of Object.entries(CONSTANTS)) constant(name, name === "CODED" ? "char" : "int", value);
 

@@ -3,7 +3,9 @@ import type { Pos } from "../diagnostics.ts";
 import { type Env, RuntimeError } from "../env.ts";
 import { formatValue, toInt } from "../op.ts";
 import { elementOf, type Type } from "../types.ts";
-import { define } from "./registry.ts";
+import { define, group } from "./registry.ts";
+
+group("Printing, input and conversion");
 
 // ---------- printing ----------
 

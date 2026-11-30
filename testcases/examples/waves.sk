@@ -1,0 +1,25 @@
+// Layers of noise() drifting like hills, in HSB colour.
+float time = 0;
+
+void setup() {
+  size(480, 360);
+  colorMode(HSB, 360, 100, 100);
+  noStroke();
+  noiseSeed(4);
+}
+
+void draw() {
+  background(200, 20, 12);
+  for (int layer = 0; layer < 5; layer++) {
+    fill(150 - layer * 8, 55, 30 + layer * 12, 220);
+    beginShape();
+    vertex(0, height);
+    for (int x = 0; x <= width; x += 8) {
+      float y = 120 + layer * 45 + noise(x * 0.008, layer * 3.1, time) * 120 - 60;
+      vertex(x, y);
+    }
+    vertex(width, height);
+    endShape(CLOSE);
+  }
+  time += 0.006;
+}

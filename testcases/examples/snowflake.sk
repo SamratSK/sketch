@@ -1,0 +1,27 @@
+// The Koch snowflake: each line is replaced by four smaller ones.
+void koch(float length, int depth) {
+  if (depth == 0) {
+    line(0, 0, length, 0);
+    translate(length, 0);
+    return;
+  }
+  float third = length / 3;
+  koch(third, depth - 1);
+  rotate(-PI / 3);
+  koch(third, depth - 1);
+  rotate(2 * PI / 3);
+  koch(third, depth - 1);
+  rotate(-PI / 3);
+  koch(third, depth - 1);
+}
+
+void setup() {
+  size(420, 440);
+  background(26);
+  stroke(76, 175, 124);
+  translate(60, 130);
+  for (int side = 0; side < 3; side++) {
+    koch(300, 4);
+    rotate(2 * PI / 3);
+  }
+}

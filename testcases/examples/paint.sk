@@ -1,0 +1,33 @@
+// Paint with the mouse. Keys: 1, 2, 3 pick a colour, c clears, s saves.
+color ink = #4CAF7C;
+float brush = 10;
+
+void setup() {
+  size(480, 360);
+  background(26);
+  fill(232);
+  textAlign(CENTER, CENTER);
+  text("Drag to paint. Keys: 1 2 3, c, s", width / 2, 16);
+}
+
+void draw() {
+  if (mousePressed) {
+    stroke(ink);
+    strokeWeight(brush);
+    line(pmouseX, pmouseY, mouseX, mouseY);
+  }
+}
+
+void keyPressed() {
+  switch (key) {
+    case '1': ink = #4CAF7C; break;
+    case '2': ink = #C792EA; break;
+    case '3': ink = #82AAFF; break;
+    case 'c': background(26); break;
+    case 's': save("painting.png"); break;
+  }
+}
+
+void mouseWheel(float amount) {
+  brush = constrain(brush - amount * 2, 2, 60);
+}

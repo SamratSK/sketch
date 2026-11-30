@@ -11,7 +11,9 @@ import type { Pos } from "../diagnostics.ts";
 import { type Env, RuntimeError } from "../env.ts";
 import { formatValue } from "../op.ts";
 import type { Type } from "../types.ts";
-import { constant, define, method, property, variable } from "./registry.ts";
+import { constant, define, method, property, variable, group } from "./registry.ts";
+
+group("Images, pixels and files");
 
 for (const [name, value] of Object.entries({ ...FILTERS, ...BLENDS, ARGB: 2, ALPHA: 4 })) constant(name, "int", value);
 

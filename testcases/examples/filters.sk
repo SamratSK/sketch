@@ -1,0 +1,30 @@
+// One picture, four ways. Choose your own with the Files button and change the name.
+PImage photo = loadImage("leaf.webp");
+photo.resize(220, 0);
+
+size(460, 700);
+background(26);
+fill(232);
+
+image(photo, 10, 10);
+text("original", 16, 26);
+
+PImage gray = photo.copy();
+gray.filter(GRAY);
+image(gray, 235, 10);
+text("GRAY", 241, 26);
+
+PImage poster = photo.copy();
+poster.filter(POSTERIZE, 3);
+image(poster, 10, 355);
+text("POSTERIZE", 16, 371);
+
+// Work on the pixels directly: swap red and blue.
+PImage swapped = photo.copy();
+for (int i = 0; i < swapped.pixels.length; i++) {
+  color c = swapped.pixels[i];
+  swapped.pixels[i] = color(blue(c), green(c), red(c), alpha(c));
+}
+swapped.updatePixels();
+image(swapped, 235, 355);
+text("pixels[]", 241, 371);

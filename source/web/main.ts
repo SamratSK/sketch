@@ -1,23 +1,9 @@
 // The page: editor, run controls, canvas, console and the compiler phase tabs.
-import bounce from "../../testcases/examples/bounce.sk" with { type: "text" };
-import mandelbrot from "../../testcases/examples/mandelbrot.sk" with { type: "text" };
-import { listBuiltins } from "../compiler/builtins/index.ts";
+import { constants, listBuiltins, properties, variables } from "../compiler/builtins/index.ts";
 import type { Phase } from "../compiler/dump.ts";
+import { EXAMPLES, HERO } from "./examples.ts";
 import { highlight } from "./highlight.ts";
 import type { FromWorker, ToWorker } from "./protocol.ts";
-
-const BRIEF = `int a;
-int b;
-a = 10;
-b = a + 20 * 2;
-println(b);
-`;
-
-const EXAMPLES = [
-  { name: "Bouncing circle", source: bounce },
-  { name: "Mandelbrot set", source: mandelbrot },
-  { name: "First program", source: BRIEF },
-];
 
 const CONSOLE_LIMIT = 100_000;
 type Tab = Phase | "errors";
@@ -345,7 +331,7 @@ exampleList.addEventListener("change", () => load(Number(exampleList.value)));
 // ---------- Hero and reference ----------
 
 byId("hero-code").append(
-  ...bounce.trim().split("\n").flatMap((line, i) => {
+  ...HERO.trim().split("\n").flatMap((line, i) => {
     const number = document.createElement("span");
     number.className = "line-number";
     number.textContent = String(i + 1);
@@ -353,26 +339,58 @@ byId("hero-code").append(
   }),
 );
 
+function codeBlock(body: string): HTMLElement {
+  const pre = document.createElement("pre");
+  pre.tabIndex = 0;
+  pre.append(...colored(body));
+  return pre;
+}
+
 function section(title: string, body: string): HTMLElement {
   const block = document.createElement("div");
   const heading = document.createElement("h3");
   heading.textContent = title;
-  const pre = document.createElement("pre");
-  pre.tabIndex = 0;
-  pre.append(...colored(body));
-  block.append(heading, pre);
+  block.append(heading, codeBlock(body));
   return block;
 }
 
-const signature = (b: ReturnType<typeof listBuiltins>[number]) =>
-  `${b.name}(${b.params.join(", ")})${b.result === "void" ? "" : ` // ${b.result}`}`;
-const builtins = listBuiltins();
+/** A list that opens on demand: there are several hundred built-ins. */
+function folded(title: string, lines: string[]): HTMLElement {
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = `${title} (${lines.length})`;
+  details.append(summary, codeBlock(lines.join("\n")));
+  return details;
+}
+
+const signature = (b: ReturnType<typeof listBuiltins>[number]) => {
+  const method = b.name.includes(".");
+  const params = b.params.slice(method ? 1 : 0).join(", ");
+  const name = method ? `${b.params[0]}  .${b.name.split(".")[1]}` : b.name;
+  return `${name}(${params})${b.result === "void" ? "" : ` // ${b.result}`}`;
+};
 
 byId("language").append(
-  section("Program shape", `// either plain statements\nint a = 1;\nprintln(a);\n\n// or functions\nvoid setup() { size(200, 200); }\nvoid draw() { }`),
-  section("Types and statements", `int   float   boolean   color\n\nint a, b = 2;\na = b * 3;\nif (a > b) { } else { }\nwhile (a > 0) { a = a - 1; }\nfor (int i = 0; i < 9; i = i + 1) { }`),
-  section("Drawing", builtins.filter((b) => b.graphics).map(signature).join("\n")),
-  section("Console and values", builtins.filter((b) => !b.graphics).map(signature).join("\n")),
+  section("Program shape", `// either plain statements\nint a = 1;\nprintln(a);\n\n// or functions\nvoid setup() { size(200, 200); }\nvoid draw() { }\nvoid mousePressed() { }`),
+  section("Types and values", `boolean byte char color\nint float double String\nint[] a = new int[5];\nfloat[][] g = {{1, 2}, {3}};\nArrayList<Ball> balls;\nHashMap<String, Integer> ages;\nPVector PImage PGraphics PFont`),
+  section("Statements", `a += 2; a++;\nif (a > b) { } else { }\nwhile (a > 0) { }\nfor (int i = 0; i < 9; i++) { }\nfor (int v : list) { }\nswitch (a) { case 1: break; }\nreturn a > 0 ? 1 : -1;`),
+  section("Classes", `class Ball extends Shape {\n  float x = 0;\n  Ball(float x) { super(); this.x = x; }\n  void show() { circle(x, 0, 9); }\n}\nBall b = new Ball(5);\nb.show();`),
+);
+
+const grouped = new Map<string, string[]>();
+for (const b of listBuiltins()) {
+  if (b.name.startsWith("PGraphics.")) continue; // the drawing functions again
+  const name = b.group ?? "Other";
+  grouped.set(name, [...(grouped.get(name) ?? []), signature(b)]);
+}
+byId("builtins").append(
+  ...[...grouped].map(([name, lines]) => folded(name, lines)),
+  folded("Values the system provides", [
+    ...[...variables.values()].map((v) => `${v.name} // ${v.result}`),
+    ...[...properties.values()].map((p) => `${p.name.replace(".", "  .")} // ${p.result}`),
+  ]),
+  folded("Constants", [...constants.keys()]),
+  folded("Graphics buffers", ["PGraphics  .anyDrawingFunction(...) // draw into createGraphics()", "PGraphics  .beginDraw()", "PGraphics  .endDraw()"]),
 );
 
 load(0);

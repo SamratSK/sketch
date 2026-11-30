@@ -1,7 +1,9 @@
 // Strings: methods such as s.length() and functions such as join() and nf().
 import type { Pos } from "../diagnostics.ts";
 import { RuntimeError } from "../env.ts";
-import { define, method } from "./registry.ts";
+import { define, method, group } from "./registry.ts";
+
+group("Strings");
 
 const flag = (b: boolean) => (b ? 1 : 0);
 

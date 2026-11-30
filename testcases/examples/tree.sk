@@ -1,0 +1,32 @@
+// A recursive tree. Move the mouse to change the angle between branches.
+float angle = 0.45;
+
+void setup() {
+  size(480, 360);
+}
+
+void draw() {
+  background(26);
+  translate(width / 2, height);
+  branch(95, 9);
+}
+
+void branch(float length, int depth) {
+  stroke(76, 175 - depth * 8, 124);
+  strokeWeight(depth * 0.8);
+  line(0, 0, 0, -length);
+  if (depth == 0) {
+    return;
+  }
+  push();
+  translate(0, -length);
+  rotate(angle);
+  branch(length * 0.74, depth - 1);
+  rotate(-2 * angle);
+  branch(length * 0.74, depth - 1);
+  pop();
+}
+
+void mouseMoved() {
+  angle = map(mouseX, 0, width, 0.05, 1.2);
+}

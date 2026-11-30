@@ -127,6 +127,11 @@ input[type="file"]::file-selector-button { background: var(--surface); color: va
 /* Reference */
 .reference { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--gap); }
 .reference pre { white-space: pre-wrap; margin: 0; background: var(--surface); border-radius: 0.5rem; padding: 1rem; }
+.builtins-title { margin-top: var(--section); }
+.builtins details { background: var(--surface); border-radius: 0.5rem; margin-bottom: 0.5rem; }
+.builtins summary { cursor: pointer; padding: 0.75rem 1rem; }
+.builtins summary:hover { color: var(--action); }
+.builtins pre { margin: 0; padding: 0 1rem 1rem; max-height: 24rem; overflow: auto; }
 
 /* Footer */
 .footer { padding-top: var(--section); padding-bottom: var(--gap); font-size: 0.875rem; }

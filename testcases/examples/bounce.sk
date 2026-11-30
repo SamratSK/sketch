@@ -1,0 +1,18 @@
+// A circle that moves across the canvas and starts again.
+float x;
+
+void setup() {
+  size(400, 300);
+  x = 0.0;
+}
+
+void draw() {
+  background(26);
+  noStroke();
+  fill(76, 175, 124);
+  circle(x, 150, 40);
+  x = x + 2.0;
+  if (x > 400) {
+    x = 0.0;
+  }
+}

@@ -6,6 +6,8 @@ import { parse } from "../compiler/parser.ts";
 import { compile } from "../compiler/pipeline.ts";
 import { generateTac } from "../compiler/tacgen.ts";
 import { Vm } from "../compiler/vm.ts";
+import { Painter } from "../runtime/painter.ts";
+import { Recorder } from "../runtime/recorder.ts";
 
 export function parseSource(source: string, diags = new Diagnostics()) {
   return parse(lex(source, diags), diags);
@@ -23,7 +25,8 @@ export function run(source: string, optimize = false, stdin = ""): string {
   const result = compile(source, { optimize });
   expect(result.diagnostics.items).toEqual([]);
   let printed = "";
-  const vm = new Vm(result.code!, { out: (text) => void (printed += text), input: stdin.split("\n").filter((l) => l !== "") });
+  const painter = new Painter(new Recorder());
+  const vm = new Vm(result.code!, { painter, out: (text) => void (printed += text), input: stdin.split("\n").filter((l) => l !== "") });
   vm.run("<init>");
   return printed;
 }

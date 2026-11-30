@@ -1,4 +1,4 @@
-// Command-line entry: bun run sketch <file.sk> [flags]
+// Command-line entry: bun run sketch <file.sk> [-O0] [flags]
 import { readFileSync } from "node:fs";
 import { renderDiagnostic, sourceLines } from "./compiler/diagnostics.ts";
 import { compile } from "./compiler/pipeline.ts";
@@ -9,7 +9,7 @@ export type Io = { out(text: string): void; err(text: string): void; stdin: stri
 const USAGE = "usage: bun run sketch <file.sk>\n";
 
 export function main(argv: string[], io: Io): number {
-  const [file] = argv;
+  const file = argv.find((a) => !a.startsWith("-"));
   if (!file) {
     io.err(USAGE);
     return 64;
@@ -22,7 +22,7 @@ export function main(argv: string[], io: Io): number {
     return 64;
   }
 
-  const result = compile(source, { optimize: true });
+  const result = compile(source, { optimize: !argv.includes("-O0") });
   if (!result.code) {
     io.err(result.diagnostics.render(source));
     return 1;

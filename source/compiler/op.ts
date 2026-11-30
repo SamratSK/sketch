@@ -64,6 +64,7 @@ export function evalOp(op: Op, a: number, b = 0): number {
 /** The shortest text that reads back as the same 32-bit float. */
 function formatFloat(value: number): string {
   if (!Number.isFinite(value)) return String(value);
+  if (Object.is(value, -0)) return "-0.0";
   let text = String(value);
   for (let digits = 1; digits <= 9; digits++) {
     const short = Number(value.toPrecision(digits));

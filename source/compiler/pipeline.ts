@@ -5,6 +5,7 @@ import type { CodeProgram } from "./code.ts";
 import { generateCode } from "./codegen.ts";
 import { Diagnostics } from "./diagnostics.ts";
 import { lex } from "./lexer.ts";
+import { optimize } from "./optimizer.ts";
 import { parse } from "./parser.ts";
 import type { TacProgram } from "./tac.ts";
 import { generateTac } from "./tacgen.ts";
@@ -31,7 +32,7 @@ export function compile(source: string, options: { optimize: boolean }): Compila
   if (diagnostics.hasErrors) return result;
 
   result.tac = generateTac(result.checked);
-  result.optimized = result.tac;
+  result.optimized = options.optimize ? optimize(result.tac) : result.tac;
   result.code = generateCode(result.optimized);
   return result;
 }

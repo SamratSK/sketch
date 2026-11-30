@@ -141,8 +141,15 @@ test("mouse events", () => {
   e({ type: "mouseup", x: 8, y: 5, button: 2 });
   e({ type: "wheel", amount: -1 });
   expect(s.printed()).toBe(
-    "move 0 4\ndown 4 5 true true\nup false\nclick\ndown 4 5 false true\ndrag\nup false\nwheel -1.0\n",
+    "move 4 4\ndown 4 5 true true\nup false\nclick\ndown 4 5 false true\ndrag\nup false\nwheel -1.0\n",
   );
+});
+
+test("the first mouse position does not draw a line from the corner", () => {
+  const s = sketch("void draw() { println(pmouseX + \" \" + pmouseY); }");
+  s.running.event({ type: "mousedown", x: 30, y: 40, button: 0 });
+  s.running.frame!();
+  expect(s.printed()).toBe("30 40\n");
 });
 
 test("keyboard events", () => {

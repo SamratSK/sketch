@@ -22,6 +22,7 @@ export function start(code: CodeProgram, env: Env): Sketch {
   const vm = new Vm(code, env);
   let finished = false;
   let dragged = false;
+  let seenMouse = false;
   let lastFrame: number | undefined;
 
   /** Runs something unless the program has called exit(). */
@@ -84,6 +85,9 @@ export function start(code: CodeProgram, env: Env): Sketch {
     if (!vm.has("draw")) [mouse.previousX, mouse.previousY] = [mouse.x, mouse.y];
     mouse.x = Math.trunc(e.x);
     mouse.y = Math.trunc(e.y);
+    // As in Processing, the first position also counts as the previous one.
+    if (!seenMouse) [mouse.previousX, mouse.previousY] = [mouse.x, mouse.y];
+    seenMouse = true;
     if (e.type === "mousemove") {
       if (!moved) return;
       if (mouse.pressed) dragged = true;

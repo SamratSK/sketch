@@ -15,8 +15,9 @@ function tokenTable(tokens: Token[]): string {
 }
 
 function program(tac: TacProgram): string {
-  const count = tac.functions.reduce((n, f) => n + f.code.length, 0);
-  const body = tac.functions.map((f) => `${f.name}:\n${printTac(f).replace(/^(?=.)/gm, "  ")}`).join("\n");
+  const own = tac.functions.filter((f) => !f.library);
+  const count = own.reduce((n, f) => n + f.code.length, 0);
+  const body = own.map((f) => `${f.name}:\n${printTac(f).replace(/^(?=.)/gm, "  ")}`).join("\n");
   return `${count} instructions\n\n${body}`;
 }
 

@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { renderDiagnostic, sourceLines } from "./compiler/diagnostics.ts";
 import { dumps, type Phase } from "./compiler/dump.ts";
+import { createEnv } from "./compiler/env.ts";
 import { compile } from "./compiler/pipeline.ts";
 import { RuntimeError } from "./compiler/vm.ts";
 import { Painter } from "./runtime/painter.ts";
@@ -71,7 +72,7 @@ export function main(argv: string[], io: Io): number {
   const input = reads ? io.stdin().split(/\r?\n/).filter((line) => line.trim() !== "") : [];
   const recorder = new Recorder();
   try {
-    const sketch = start(result.code, { out: io.out, input, painter: new Painter(recorder) });
+    const sketch = start(result.code, createEnv({ out: io.out, input, painter: new Painter(recorder) }));
     for (let i = 0; i < frames; i++) sketch.frame?.();
     if (args.includes("--draw")) io.out(recorder.log.map((l) => l + "\n").join(""));
   } catch (error) {

@@ -22,7 +22,7 @@ test.each([
 test.each([
   "x = 1;", "int a; int a;", "int a = a;", "{ int a; } a = 1;", "int a = 1.5;",
   "boolean b = 1;", "color c = 5;", "if (1) {}", "int a = true + 1;", "circle(1, 2);",
-  "nope();", "void draw() {} int a; a = 1;", "void foo() {}", "void setup() {} void setup() {}",
+  "nope();", "void draw() {} int a; a = 1;", "void setup(int a) {}", "void setup() {} void setup() {}",
   "color c = #000000 + 1;", "int a = print(1);", "void setup() {} void draw() { setup(); }",
 ])("one semantic error: %s", (source) => {
   expect(checked(source).diags.items.map((i) => i.kind)).toEqual(["semantic"]);
@@ -30,6 +30,6 @@ test.each([
 
 test("symbol table keeps every symbol with a distinct slot", () => {
   const { result } = checked("int a; { float a; }");
-  expect(result.symbols.all.map((s) => s.slot)).toEqual([0, 1]);
+  expect(result.symbols.all.map((s) => [s.global, s.slot])).toEqual([[true, 0], [false, 0]]);
   expect(result.symbols.table()).toContain("float");
 });

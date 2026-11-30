@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { createEnv } from "../compiler/env.ts";
 import { compile } from "../compiler/pipeline.ts";
 import { RuntimeError } from "../compiler/vm.ts";
 import { Painter } from "../runtime/painter.ts";
@@ -10,7 +11,7 @@ function draw(source: string, optimize: boolean, frames: number): string[] {
   const result = compile(source, { optimize });
   expect(result.diagnostics.items).toEqual([]);
   const recorder = new Recorder();
-  const sketch = start(result.code!, { out: () => {}, input: [], painter: new Painter(recorder) });
+  const sketch = start(result.code!, createEnv({ out: () => {}, painter: new Painter(recorder) }));
   for (let i = 0; i < frames; i++) sketch.frame?.();
   return recorder.log;
 }

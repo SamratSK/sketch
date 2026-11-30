@@ -1,7 +1,7 @@
 // The page: editor, run controls, canvas, console and the compiler phase tabs.
 import bounce from "../../testcases/examples/bounce.sk" with { type: "text" };
 import mandelbrot from "../../testcases/examples/mandelbrot.sk" with { type: "text" };
-import { listBuiltins } from "../compiler/builtins.ts";
+import { listBuiltins } from "../compiler/builtins/index.ts";
 import type { Phase } from "../compiler/dump.ts";
 import { highlight } from "./highlight.ts";
 import type { FromWorker, ToWorker } from "./protocol.ts";

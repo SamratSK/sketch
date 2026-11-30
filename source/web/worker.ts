@@ -2,6 +2,7 @@
 // The page ends a sketch by terminating this worker.
 import { renderDiagnostic, sourceLines } from "../compiler/diagnostics.ts";
 import { dumps } from "../compiler/dump.ts";
+import { createEnv } from "../compiler/env.ts";
 import { compile } from "../compiler/pipeline.ts";
 import { RuntimeError } from "../compiler/vm.ts";
 import { Painter } from "../runtime/painter.ts";
@@ -41,11 +42,11 @@ worker.onmessage = (event: MessageEvent<ToWorker>) => {
     const result = compile(source, { optimize });
     send({ type: "compiled", phases: dumps(result), errors: result.diagnostics.render(source) });
     if (!result.code) return;
-    const env = {
+    const env = createEnv({
       out: (text: string) => output.write(text),
       input: input.split(/\r?\n/).filter((line) => line.trim() !== ""),
       painter: new Painter(new CanvasSurface(canvas)),
-    };
+    });
     frame = start(result.code, env).frame;
   });
 

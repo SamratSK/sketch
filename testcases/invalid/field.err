@@ -1,0 +1,3 @@
+semantic error at 4:3: Ball has no field 'y'
+    b.y = 3;
+      ^

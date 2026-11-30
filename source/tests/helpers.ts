@@ -1,6 +1,7 @@
 import { expect } from "bun:test";
 import { main } from "../cli.ts";
 import { check } from "../compiler/checker.ts";
+import { createEnv } from "../compiler/env.ts";
 import { Diagnostics } from "../compiler/diagnostics.ts";
 import { lex } from "../compiler/lexer.ts";
 import { parse } from "../compiler/parser.ts";
@@ -21,14 +22,15 @@ export function tac(source: string) {
   return generateTac(checked);
 }
 
-/** Compiles and runs top-level statements, returning what was printed. */
+/** Compiles and runs the top level and setup(), returning what was printed. */
 export function run(source: string, optimize = false, stdin = ""): string {
   const result = compile(source, { optimize });
   expect(result.diagnostics.items).toEqual([]);
   let printed = "";
   const painter = new Painter(new Recorder());
-  const vm = new Vm(result.code!, { painter, out: (text) => void (printed += text), input: stdin.split("\n").filter((l) => l !== "") });
+  const vm = new Vm(result.code!, createEnv({ painter, out: (text) => void (printed += text), input: stdin.split("\n").filter((l) => l !== "") }));
   vm.run("<init>");
+  vm.run("setup");
   return printed;
 }
 

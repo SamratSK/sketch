@@ -3,9 +3,13 @@ import type { Diagnostics, Pos } from "./diagnostics.ts";
 import { KEYWORDS, SYMBOLS, type Token, type TokenType } from "./token.ts";
 
 const MAX_INT = 2147483647;
+const ESCAPES: Record<string, string> = {
+  n: "\n", t: "\t", r: "\r", "0": String.fromCharCode(0), '"': '"', "'": "'", "\\": "\\",
+};
 const isDigit = (c: string) => c >= "0" && c <= "9";
 const isNameStart = (c: string) => /^[A-Za-z_]$/.test(c);
 const isNamePart = (c: string) => /^[A-Za-z0-9_]$/.test(c);
+const isLineEnd = (c: string) => c === "\n" || c === "\r";
 
 export function lex(source: string, diags: Diagnostics): Token[] {
   const text = source.replace(/^﻿/, "");
@@ -40,7 +44,7 @@ export function lex(source: string, diags: Diagnostics): Token[] {
     if (/\s/.test(c)) {
       advance();
     } else if (c === "/" && peek(1) === "/") {
-      takeWhile((x) => x !== "\n" && x !== "\r");
+      takeWhile((x) => !isLineEnd(x));
     } else if (c === "/" && peek(1) === "*") {
       advance();
       advance();
@@ -56,6 +60,8 @@ export function lex(source: string, diags: Diagnostics): Token[] {
       push(keyword ? (word as TokenType) : "ident", word, pos);
     } else if (isDigit(c) || (c === "." && isDigit(peek(1)))) {
       number(pos);
+    } else if (c === '"' || c === "'") {
+      quoted(pos);
     } else if (c === "#") {
       advance();
       const hex = takeWhile(isNamePart);
@@ -75,6 +81,27 @@ export function lex(source: string, diags: Diagnostics): Token[] {
   }
   push("eof", "", { line, col });
   return tokens;
+
+  /** A "string" or a 'c' character, with backslash escapes. */
+  function quoted(pos: Pos): void {
+    const quote = advance();
+    let value = "";
+    while (i < text.length && peek() !== quote && !isLineEnd(peek())) {
+      let c = advance();
+      if (c === "\\") {
+        const code = i >= text.length || isLineEnd(peek()) ? "" : advance();
+        const escaped = ESCAPES[code];
+        if (escaped === undefined) fail(pos, `unknown escape '\\${code}'`);
+        c = escaped ?? "";
+      }
+      value += c;
+    }
+    if (peek() !== quote) return fail(pos, quote === '"' ? "unterminated string" : "unterminated character");
+    advance();
+    if (quote === '"') return void push("stringLit", value, pos);
+    if (value.length !== 1) return fail(pos, "a character literal holds exactly one character");
+    push("charLit", value, pos);
+  }
 
   function number(pos: Pos): void {
     let value = takeWhile(isDigit);

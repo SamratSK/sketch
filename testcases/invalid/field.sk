@@ -1,0 +1,4 @@
+class Ball { float x; }
+
+Ball b = new Ball();
+b.y = 3;

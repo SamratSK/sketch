@@ -12,10 +12,19 @@ test("lexes keywords, literals, operators and skips comments", () => {
   expect(d.items).toEqual([]);
 });
 
-test.each(["@", "1.", "12abc", "2147483648", "#12", "a & b", "/* open"])("lexical error: %s", (bad) => {
+test.each(["@", "1.", "12abc", "2147483648", "#12", "/* open", '"open', "'ab'", '"\\q"', "'"])("lexical error: %s", (bad) => {
   const d = new Diagnostics();
   lex(bad, d);
   expect(d.items[0]?.kind).toBe("lexical");
+});
+
+test("lexes strings, characters and long operators", () => {
+  const d = new Diagnostics();
+  const t = lex(`s = "a\\n\\"b" + 'c'; x >>>= 1;`, d);
+  expect(d.items).toEqual([]);
+  expect(t[2]).toMatchObject({ type: "stringLit", text: 'a\n"b' });
+  expect(t[4]).toMatchObject({ type: "charLit", text: "c" });
+  expect(t[7]!.type).toBe(">>>=");
 });
 
 test("accepts BOM, CRLF and tabs, and renders a caret", () => {

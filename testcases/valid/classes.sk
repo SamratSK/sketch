@@ -1,0 +1,29 @@
+// Classes, inheritance and method calls chosen by the object's class.
+class Animal {
+  String name;
+  Animal(String name) {
+    this.name = name;
+  }
+  String sound() {
+    return "...";
+  }
+  String speak() {
+    return name + " says " + sound();
+  }
+}
+
+class Dog extends Animal {
+  Dog() {
+    super("Rex");
+  }
+  String sound() {
+    return "woof";
+  }
+}
+
+ArrayList<Animal> zoo = new ArrayList<Animal>();
+zoo.add(new Animal("Rock"));
+zoo.add(new Dog());
+for (Animal a : zoo) {
+  println(a.speak());
+}

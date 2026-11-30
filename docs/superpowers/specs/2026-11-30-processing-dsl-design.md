@@ -1,6 +1,6 @@
 # Design: a Processing-style graphics language and compiler
 
-Status: revised for TypeScript, Bun and a web interface; awaiting approval.
+Status: approved and built (tiers 1 to 5). Website design: `DESIGN.md`.
 Date: 2026-11-30.
 Source brief: "Compiler Design, Alternative Assessment, Mini Project" (23CS5PECPD).
 

@@ -65,7 +65,7 @@ code, pre, textarea { font-family: var(--mono); font-size: 0.875rem; line-height
   background: var(--action); color: var(--on-action); border: 1px solid var(--action); border-radius: 0.25rem;
   padding: 0.75rem 1.5rem; font: 400 0.875rem/1.4 var(--sans); letter-spacing: 0.02em; text-decoration: none; cursor: pointer;
 }
-.button:hover { background: var(--action-hover); border-color: var(--action-hover); color: #ffffff; }
+.button:hover { background: var(--action-hover); border-color: var(--action-hover); color: var(--on-action); } /* white here is only 3.9:1 */
 .button.secondary { background: transparent; color: var(--ink); }
 .button.secondary:hover { background: var(--surface); }
 .button:disabled { opacity: 0.45; cursor: default; }

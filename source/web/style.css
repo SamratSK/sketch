@@ -111,6 +111,10 @@ input[type="checkbox"] { accent-color: var(--action); }
 .stage canvas { max-width: 100%; height: auto; touch-action: none; }
 .output textarea { display: block; width: 100%; background: var(--surface); color: var(--ink); border: 1px solid var(--edge); border-radius: 0.5rem; padding: 0.75rem; margin-bottom: 1rem; resize: vertical; }
 
+input[type="file"] { display: block; max-width: 100%; color: var(--muted); font: 400 0.875rem var(--sans); }
+input[type="file"]::file-selector-button { background: var(--surface); color: var(--ink); border: 1px solid var(--edge); border-radius: 0.25rem; padding: 0.5rem 0.75rem; margin-right: 0.75rem; font: inherit; cursor: pointer; }
+.saved { padding-left: 1.25rem; font-size: 0.875rem; max-height: 8rem; overflow: auto; }
+
 /* Phase tabs */
 .tabs { display: flex; gap: 0.25rem; overflow-x: auto; padding: 0.25rem; margin-bottom: 0.75rem; }
 .tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 0.5rem 0.75rem; font: 400 0.875rem/1.4 var(--sans); white-space: nowrap; cursor: pointer; }

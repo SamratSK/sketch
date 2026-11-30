@@ -1,5 +1,6 @@
 // Everything a built-in function may touch while a program runs.
 import type { Painter } from "../runtime/painter.ts";
+import { type Files, newFiles } from "../runtime/files.ts";
 import { Random } from "../runtime/random.ts";
 import {
   type Control, defaultHost, type Host, type Keyboard, type Mouse, newControl, newKeyboard, newMouse,
@@ -17,13 +18,14 @@ export interface Env {
   control: Control;
   host: Host;
   started: number; // host.now() when the program began
+  files: Files;
 }
 
 export function createEnv(parts: Pick<Env, "out" | "painter"> & Partial<Env>): Env {
   const host = parts.host ?? defaultHost();
   return {
     input: [], random: new Random(), mouse: newMouse(), keyboard: newKeyboard(), control: newControl(),
-    host, started: host.now(), ...parts,
+    host, started: host.now(), files: newFiles(), ...parts,
   };
 }
 

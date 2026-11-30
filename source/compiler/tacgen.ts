@@ -227,6 +227,10 @@ export function generateTac(checked: Checked): TacProgram {
   function system(ref: Exclude<Ref, { kind: "var" | "field" }>, e: Expr): Operand {
     if (ref.kind === "const") return constant(ref.type, ref.value);
     if (ref.kind === "system") return into((dst) => ({ kind: "call", dst, fn: ref.fn, pos: e.pos }));
+    if (ref.kind === "property") {
+      emit({ kind: "param", value: expr((e as Extract<Expr, { kind: "field" }>).object) });
+      return into((dst) => ({ kind: "call", dst, fn: ref.fn, pos: e.pos }));
+    }
     const array = expr((e as Extract<Expr, { kind: "field" }>).object);
     const fn = resolve("array.length", [typeOf((e as Extract<Expr, { kind: "field" }>).object)])!;
     emit({ kind: "param", value: array });

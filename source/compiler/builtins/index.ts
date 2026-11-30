@@ -5,5 +5,6 @@ import "./text.ts";
 import "./collections.ts";
 import "./graphics.ts";
 import "./system.ts";
+import "./images.ts";
 
 export * from "./registry.ts";

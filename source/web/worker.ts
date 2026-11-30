@@ -5,10 +5,12 @@ import { dumps } from "../compiler/dump.ts";
 import { createEnv, type Env } from "../compiler/env.ts";
 import { compile } from "../compiler/pipeline.ts";
 import { RuntimeError } from "../compiler/vm.ts";
+import { type Files, newFiles, type SavedFile } from "../runtime/files.ts";
+import type { PImage } from "../runtime/image.ts";
 import { Painter } from "../runtime/painter.ts";
 import { type Sketch, start } from "../runtime/runner.ts";
 import { defaultHost } from "../runtime/system.ts";
-import { CanvasSurface } from "./canvas-surface.ts";
+import { CanvasSurface, toImageData, toPixels } from "./canvas-surface.ts";
 import { ConsoleBuffer } from "./console-buffer.ts";
 import type { FromWorker, ToWorker } from "./protocol.ts";
 
@@ -19,13 +21,59 @@ const nextTick: (callback: () => void) => unknown =
 
 let handleEvent: (message: Extract<ToWorker, { type: "event" }>) => void = () => {};
 
-worker.onmessage = (event: MessageEvent<ToWorker>) => {
+worker.onmessage = async (event: MessageEvent<ToWorker>) => {
   const message = event.data;
-  if (message.type === "run") run(message);
+  if (message.type === "run") run(message, await load(message.files, message.source));
   else handleEvent(message);
 };
 
-function run({ source, input, optimize, canvas, screen }: Extract<ToWorker, { type: "run" }>): void {
+async function decode(blob: Blob): Promise<PImage> {
+  const bitmap = await createImageBitmap(blob);
+  const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d")!;
+  context.drawImage(bitmap, 0, 0);
+  const pixels = toPixels(context.getImageData(0, 0, bitmap.width, bitmap.height).data);
+  return { width: bitmap.width, height: bitmap.height, pixels, version: 0 };
+}
+
+/** Reads the user's files before the program starts: loading cannot wait later. */
+async function load(chosen: File[], source: string): Promise<Files> {
+  const files = newFiles();
+  const complain = (name: string) => send({ type: "output", text: `could not read "${name}"\n` });
+  // A sample picture that comes with the site.
+  if (source.includes('"leaf.webp"')) {
+    try {
+      files.images.set("leaf.webp", await decode(await (await fetch("./assets/leaf-left.webp")).blob()));
+    } catch {
+      complain("leaf.webp");
+    }
+  }
+  for (const file of chosen) {
+    try {
+      if (file.type.startsWith("image/")) files.images.set(file.name, await decode(file));
+      if (file.size <= 2_000_000) files.data.set(file.name, Array.from(new Uint8Array(await file.arrayBuffer())));
+    } catch {
+      complain(file.name);
+    }
+  }
+  return files;
+}
+
+/** Turns something the program saved into a downloadable file for the page. */
+async function deliver({ name, content }: SavedFile): Promise<void> {
+  let blob: Blob;
+  if (typeof content === "string") blob = new Blob([content], { type: "text/plain" });
+  else if (Array.isArray(content)) blob = new Blob([new Uint8Array(content.map((b) => b & 255))]);
+  else {
+    const canvas = new OffscreenCanvas(content.width, content.height);
+    canvas.getContext("2d")!.putImageData(toImageData(content.pixels, content.width, content.height), 0, 0);
+    blob = await canvas.convertToBlob({ type: "image/png" });
+  }
+  send({ type: "saved", name, blob });
+}
+
+function run({ source, input, optimize, canvas, screen }: Extract<ToWorker, { type: "run" }>, files: Files): void {
+  // A saved picture is copied at once, since the program may change it afterwards.
+  files.onSave = (file) => void deliver(file);
   const output = new ConsoleBuffer((text) => send({ type: "output", text }), 4096, { interval: 50 });
   let over = false;
 
@@ -62,6 +110,7 @@ function run({ source, input, optimize, canvas, screen }: Extract<ToWorker, { ty
       out: (text: string) => output.write(text),
       input: input.split(/\r?\n/).filter((line) => line.trim() !== ""),
       painter: new Painter(new CanvasSurface(canvas)),
+      files,
       host: {
         ...defaultHost(),
         // delay() really waits; this thread has nothing else to do meanwhile.
@@ -73,6 +122,7 @@ function run({ source, input, optimize, canvas, screen }: Extract<ToWorker, { ty
         cursor: (name) => send({ type: "cursor", name }),
         displayWidth: screen.width,
         displayHeight: screen.height,
+        createSurface: () => new CanvasSurface(new OffscreenCanvas(1, 1)),
       },
     });
     sketch = start(result.code, env);

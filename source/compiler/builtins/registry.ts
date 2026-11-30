@@ -13,6 +13,20 @@ export type Builtin = { name: string; params: Type[]; result: Type; graphics: bo
 
 const table = new Map<string, Builtin[]>();
 
+/** Read-only values of a built-in type, such as image.width. Keyed "PImage.width". */
+export const properties = new Map<string, Builtin>();
+
+export function property(receiver: Type, name: string, type: Type, read: (object: any) => unknown): void {
+  const full = `${receiver}.${name}`;
+  properties.set(full, {
+    name: full, params: [receiver], result: type, graphics: false,
+    impl: (_, [object], pos) => {
+      if (object === null) throw new RuntimeError(`cannot read '${name}' of null`, pos);
+      return read(object);
+    },
+  });
+}
+
 /** Names like `PI` that stand for a fixed value. */
 export const constants = new Map<string, { type: Type; value: number }>();
 /** Names like `width` that are read like variables but come from the system. */

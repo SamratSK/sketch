@@ -33,7 +33,8 @@ export type Classes = ReturnType<typeof classTable>;
 /** Type names that belong to the system and cannot be used for classes. */
 const RESERVED = [
   "String", "ArrayList", "HashMap", "IntList", "FloatList", "StringList", "IntDict", "FloatDict", "StringDict",
-  "Integer", "Float", "Boolean", "Character", "Double", "Byte", "PImage", "PFont",
+  "Integer", "Float", "Boolean", "Character", "Double", "Byte", "PImage", "PFont", "PGraphics", "PrintWriter",
+  "BufferedReader",
 ];
 
 const ALIASES: Record<string, Type> = {
@@ -42,7 +43,7 @@ const ALIASES: Record<string, Type> = {
   Integer: "int", Float: "float", Boolean: "boolean", Character: "char", Double: "double", Byte: "byte",
 };
 
-export const NATIVE_TYPES = ["String", "PFont"];
+export const NATIVE_TYPES = ["String", "PFont", "PImage", "PGraphics", "PrintWriter", "BufferedReader"];
 
 export function classTable(declarations: ClassDecl[], diags: Diagnostics) {
   const classes = new Map<string, ClassInfo>();

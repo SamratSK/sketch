@@ -3,6 +3,8 @@
  * numbers; a null fill or stroke means "do not draw that part".
  * A surface starts 100x100 gray with no transform, and size() resets it.
  */
+import type { PImage } from "./image.ts";
+
 export type Style = {
   fill: number | null;
   stroke: number | null;
@@ -22,6 +24,8 @@ export type Font = { family: string; size: number; bold: boolean; italic: boolea
 
 export type Matrix = [number, number, number, number, number, number];
 
+export type Box = [number, number, number, number]; // x, y, width, height
+
 export interface Surface {
   size(width: number, height: number): void;
   /** Replaces the transform; the six numbers are as in the canvas setTransform. */
@@ -37,4 +41,13 @@ export interface Surface {
   /** `alignX` and `alignY` are the Processing constants LEFT, CENTER, TOP... */
   text(text: string, x: number, y: number, color: number, font: Font, alignX: number, alignY: number): void;
   textWidth(text: string, font: Font): number;
+  /** Draws a box of an image onto a box of this surface. */
+  image(img: PImage, source: Box, dest: Box, tint: number | null): void;
+  getPixel(x: number, y: number): number;
+  setPixel(x: number, y: number, color: number): void;
+  readPixels(): number[]; // all pixels, row by row
+  writePixels(pixels: number[]): void;
+  clip(box: Box | null): void;
+  /** A canvas composite operation such as "lighter" or "source-over". */
+  blendMode(name: string): void;
 }

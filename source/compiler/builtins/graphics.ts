@@ -2,26 +2,33 @@
 import { lerpColor } from "../../runtime/color.ts";
 import { CONSTANTS } from "../../runtime/constants.ts";
 import { DrawingError, type Painter } from "../../runtime/painter.ts";
+import type { PImage } from "../../runtime/image.ts";
 import { bezierPoint, bezierTangent, curvePoint, curveTangent } from "../../runtime/shapes.ts";
+import type { Pos } from "../diagnostics.ts";
 import { type Env, RuntimeError } from "../env.ts";
 import { formatValue } from "../op.ts";
 import type { Type } from "../types.ts";
-import { constant, define, variable } from "./registry.ts";
+import { constant, define, method, variable } from "./registry.ts";
 
 for (const [name, value] of Object.entries(CONSTANTS)) constant(name, name === "CODED" ? "char" : "int", value);
 
 const floats = (count: number): Type[] => Array(count).fill("float");
 
-/** A drawing command; mistakes the painter finds become runtime errors. */
+/**
+ * A drawing command, for the canvas and as a method of a graphics buffer.
+ * Mistakes the painter finds become runtime errors.
+ */
 function draws(name: string, params: Type[], run: (p: Painter, args: any[], env: Env) => void): void {
-  define(name, params, "void", (env, args, pos) => {
+  const guarded = (painter: Painter, args: any[], env: Env, pos: Pos) => {
     try {
-      run(env.painter, args, env);
+      run(painter, args, env);
     } catch (error) {
       if (error instanceof DrawingError) throw new RuntimeError(error.message, pos);
       throw error;
     }
-  }, true);
+  };
+  define(name, params, "void", (env, args, pos) => guarded(env.painter, args, env, pos), true);
+  method("PGraphics", name, params, "void", (env, [g, ...args], pos) => guarded(g.painter, args, env, pos));
 }
 
 /** A question about the drawing that returns a value. */
@@ -134,6 +141,29 @@ draws("pushStyle", [], (p) => p.pushStyle());
 draws("popStyle", [], (p) => p.popStyle());
 draws("smooth", [], () => {});
 draws("noSmooth", [], () => {});
+
+// ---------- images ----------
+
+const some = (img: unknown) => {
+  if (img === null) throw new DrawingError("the image is null");
+  return img as PImage;
+};
+draws("image", ["PImage", ...floats(2)], (p, [img, x, y]) => p.image(some(img), x, y));
+draws("image", ["PImage", ...floats(4)], (p, [img, x, y, w, h]) => p.image(some(img), x, y, w, h));
+draws("image", ["PImage", ...floats(4), "int", "int", "int", "int"], (p, [img, x, y, w, h, u1, v1, u2, v2]) =>
+  p.image(some(img), x, y, w, h, [u1, v1, u2 - u1, v2 - v1]),
+);
+draws("imageMode", ["int"], (p, [m]) => p.imageMode(m));
+draws("tint", floats(1), (p, [v]) => p.tint(p.color([v])));
+draws("tint", floats(2), (p, [v, a]) => p.tint(p.color([v], a)));
+draws("tint", floats(3), (p, [a, b, c]) => p.tint(p.color([a, b, c])));
+draws("tint", floats(4), (p, [a, b, c, d]) => p.tint(p.color([a, b, c], d)));
+draws("tint", ["color"], (p, [c]) => p.tint(c));
+draws("tint", ["color", "float"], (p, [c, a]) => p.tint((c & 0x00ffffff) | (p.color([0], a) & (0xff000000 | 0))));
+draws("noTint", [], (p) => p.tint(null));
+draws("blendMode", ["int"], (p, [m]) => p.blendMode(m));
+draws("clip", floats(4), (p, [a, b, c, d]) => p.clip(a, b, c, d));
+draws("noClip", [], (p) => p.noClip());
 
 // ---------- text ----------
 

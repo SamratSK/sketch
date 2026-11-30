@@ -47,6 +47,7 @@ export function conversionCost(to: Type, from: Type, distance: (sub: Type, base:
   if (to === from || to === "error" || from === "error") return 0;
   if (isNumber(to) && isNumber(from)) return RANK[to]! > RANK[from]! ? RANK[to]! - RANK[from]! : Infinity;
   if (from === "null") return isReference(to) ? 1 : Infinity;
+  if (to === "PImage" && from === "PGraphics") return 1; // graphics can be used as an image
   // `new ArrayList()` without type arguments fits any ArrayList.
   if (splitGeneric(to).base === from && (from === "ArrayList" || from === "HashMap")) return 0;
   return distance(from, to);

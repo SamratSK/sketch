@@ -1,4 +1,6 @@
 // The state a running sketch can ask about: mouse, keyboard, loop and clock.
+import { Recorder } from "./recorder.ts";
+import type { Surface } from "./surface.ts";
 
 export type Mouse = { x: number; y: number; previousX: number; previousY: number; pressed: boolean; button: number };
 export type Keyboard = { key: number; code: number; pressed: boolean; held: Set<string> };
@@ -19,6 +21,7 @@ export type Host = {
   focused: boolean;
   displayWidth: number;
   displayHeight: number;
+  createSurface(): Surface; // for createGraphics()
 };
 
 export type InputEvent =
@@ -37,6 +40,7 @@ export const defaultHost = (): Host => ({
   focused: true,
   displayWidth: 1920,
   displayHeight: 1080,
+  createSurface: () => new Recorder(),
 });
 
 /** Browser key names to Processing's key (a character) and keyCode. */

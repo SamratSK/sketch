@@ -3,7 +3,7 @@
 import type {
   ArrayLitExpr, CallExpr, Expr, Func, MethodExpr, NewObjectExpr, Program, Stmt, VarDeclStmt,
 } from "./ast.ts";
-import { type Builtin, constants, exists, resolve, signatures, variables } from "./builtins/index.ts";
+import { type Builtin, constants, exists, properties, resolve, signatures, variables } from "./builtins/index.ts";
 import { type ClassInfo, type Classes, classTable, type FieldInfo, type MethodInfo, signature } from "./classes.ts";
 import type { Diagnostics, Pos } from "./diagnostics.ts";
 import { type Sym, Symbols } from "./symbols.ts";
@@ -16,6 +16,7 @@ export type Ref =
   | { kind: "var"; sym: Sym }
   | { kind: "field"; field: FieldInfo; implicit: boolean } // implicit: a field of `this`
   | { kind: "length" } // array.length
+  | { kind: "property"; fn: Builtin } // image.width
   | { kind: "const"; type: Type; value: number }
   | { kind: "system"; fn: Builtin }; // width, mouseX, ...
 
@@ -423,6 +424,7 @@ export function check(program: Program, diags: Diagnostics): Checked {
     }
     if (ref.kind === "const" || ref.kind === "system") return error(pos, "this name is built in and cannot be assigned");
     if (ref.kind === "length") return error(pos, "the length of an array cannot change");
+    if (ref.kind === "property") return error(pos, "this value cannot be assigned");
     return type;
   }
 
@@ -585,6 +587,12 @@ export function check(program: Program, diags: Diagnostics): Checked {
       result.refs.set(e, { kind: "length" });
       return "int";
     }
+    // A graphics buffer also has everything an image has.
+    const property = properties.get(`${object}.${e.name}`) ?? (object === "PGraphics" ? properties.get(`PImage.${e.name}`) : undefined);
+    if (property) {
+      result.refs.set(e, { kind: "property", fn: property });
+      return property.result;
+    }
     const info = classes.get(object)?.fields.get(e.name);
     if (!info) return error(e.pos, `${object} has no field '${e.name}'`);
     result.refs.set(e, { kind: "field", field: info, implicit: false });
@@ -693,7 +701,9 @@ export function check(program: Program, diags: Diagnostics): Checked {
       if (!chosen) return mismatch(e.pos, `${object}.${e.name}`, given, list);
       return userCall(e, chosen, chosen.isStatic ? "function" : "virtual");
     }
-    const base = isArray(object) ? "array" : splitGeneric(object).base;
+    let base = isArray(object) ? "array" : splitGeneric(object).base;
+    // Graphics buffers have their own methods and everything an image has.
+    if (base === "PGraphics" && !exists(`PGraphics.${e.name}`)) base = "PImage";
     const full = `${base}.${e.name}`;
     const builtin = resolve(full, [object, ...given], distance);
     if (builtin) return builtinCall(e, builtin, true);

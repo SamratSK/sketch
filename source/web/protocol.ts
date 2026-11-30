@@ -10,6 +10,7 @@ export type ToWorker =
       optimize: boolean;
       canvas: OffscreenCanvas;
       screen: { width: number; height: number };
+      files: File[]; // chosen by the user, for loadImage() and loadStrings()
     }
   | { type: "event"; event: InputEvent };
 
@@ -20,4 +21,5 @@ export type FromWorker =
   | { type: "animating" }
   | { type: "waiting" } // for mouse or keyboard input
   | { type: "cursor"; name: string }
+  | { type: "saved"; name: string; blob: Blob }
   | { type: "done" };

@@ -158,6 +158,27 @@ function print(text: string): void {
   pendingOutput = (pendingOutput + text).slice(-CONSOLE_LIMIT);
 }
 
+const savedList = byId("saved");
+let savedLinks: string[] = [];
+
+function clearSaved(): void {
+  savedLinks.forEach(URL.revokeObjectURL);
+  savedLinks = [];
+  savedList.replaceChildren();
+}
+
+/** Files are listed, not downloaded at once: a sketch may save one per frame. */
+function addSaved(name: string, blob: Blob): void {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  savedLinks.push(link.href);
+  link.download = name.replace(/[\\/:*?"<>|]/g, "_");
+  link.textContent = `Download ${link.download}`;
+  const item = document.createElement("li");
+  item.append(link);
+  savedList.append(item);
+}
+
 function run(): void {
   worker?.terminate();
   failed = false;
@@ -165,6 +186,7 @@ function run(): void {
   pendingOutput = "";
   phases = {};
   usesWheel = /\bmouseWheel\s*\(/.test(source.value);
+  clearSaved();
   canvas = newCanvas();
   const offscreen = canvas.transferControlToOffscreen();
 
@@ -197,6 +219,8 @@ function run(): void {
         const keys = /\bkey(Pressed|Released|Typed|Code)?\b/.test(source.value) ? " Click the canvas to use the keyboard." : "";
         return setStatus((message.type === "animating" ? "Animating." : "Waiting for input.") + keys + " Press Stop to end.");
       }
+      case "saved":
+        return addSaved(message.name, message.blob);
       case "cursor":
         if (canvas) canvas.style.cursor = message.name;
         return;
@@ -218,6 +242,7 @@ function run(): void {
     optimize: byId<HTMLInputElement>("optimize").checked,
     canvas: offscreen,
     screen: { width: window.screen.width, height: window.screen.height },
+    files: [...(byId<HTMLInputElement>("files").files ?? [])],
   };
   worker.postMessage(message, [offscreen]);
   stopButton.disabled = false;

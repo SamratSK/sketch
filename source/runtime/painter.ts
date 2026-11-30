@@ -2,8 +2,12 @@
 // per drawing operation. It turns Processing's rules into calls on a Surface.
 import { alphaOf, blueOf, greenOf, hsbToRgb, packColor, redOf, rgbToHsb } from "./color.ts";
 import { CONSTANTS as C } from "./constants.ts";
+import { BLENDS, type PImage } from "./image.ts";
 import { curveSegment, outline, pieces, polygon, roundedRect, type Vertex } from "./shapes.ts";
-import type { Font, Matrix, PathStep, Style, Surface } from "./surface.ts";
+import type { Box, Font, Matrix, PathStep, Style, Surface } from "./surface.ts";
+
+/** An image that can also be drawn into, made by createGraphics(). */
+export type Graphics = PImage & { painter: Painter };
 
 /** A drawing call that makes no sense, such as pop() without push(). */
 export class DrawingError extends Error {}
@@ -22,6 +26,8 @@ type Settings = Style & {
   alignX: number;
   alignY: number;
   leading: number | undefined;
+  imageMode: number;
+  tint: number | null;
 };
 
 const defaults = (): Settings => ({
@@ -39,11 +45,14 @@ const defaults = (): Settings => ({
   alignX: C.LEFT,
   alignY: C.BASELINE,
   leading: undefined,
+  imageMode: C.CORNER,
+  tint: null,
 });
 
 export class Painter {
   width = 100;
   height = 100;
+  pixels: number[] | null = null; // filled by loadPixels()
   private settings = defaults();
   private matrix: Matrix = IDENTITY;
   private matrices: Matrix[] = [];
@@ -56,7 +65,52 @@ export class Painter {
     this.width = width;
     this.height = height;
     this.matrix = IDENTITY;
+    this.pixels = null;
     this.surface.size(width, height);
+  }
+
+  /** The canvas as an image. */
+  snapshot(): PImage {
+    return { width: this.width, height: this.height, pixels: this.surface.readPixels(), version: 0 };
+  }
+
+  restore(img: PImage): void {
+    this.surface.writePixels(img.pixels);
+  }
+
+  // ---------- images ----------
+
+  imageMode(mode: number): void {
+    this.settings.imageMode = mode;
+  }
+
+  tint(color: number | null): void {
+    this.settings.tint = color;
+  }
+
+  image(img: PImage, x: number, y: number, w = img.width, h = img.height, source?: Box): void {
+    const dest = this.box(this.settings.imageMode, x, y, w, h);
+    this.surface.image(img, source ?? [0, 0, img.width, img.height], dest, this.settings.tint);
+  }
+
+  blendMode(mode: number): void {
+    const names: Record<number, string> = {
+      [BLENDS.BLEND]: "source-over", [BLENDS.ADD]: "lighter", [BLENDS.LIGHTEST]: "lighten", [BLENDS.DARKEST]: "darken",
+      [BLENDS.DIFFERENCE]: "difference", [BLENDS.EXCLUSION]: "exclusion", [BLENDS.MULTIPLY]: "multiply",
+      [BLENDS.SCREEN]: "screen", [BLENDS.OVERLAY]: "overlay", [BLENDS.HARD_LIGHT]: "hard-light",
+      [BLENDS.SOFT_LIGHT]: "soft-light", [BLENDS.DODGE]: "color-dodge", [BLENDS.BURN]: "color-burn",
+    };
+    const name = names[mode];
+    if (!name) throw new DrawingError("blendMode() does not support this mode; blend() does");
+    this.surface.blendMode(name);
+  }
+
+  clip(a: number, b: number, c: number, d: number): void {
+    this.surface.clip(this.box(this.settings.imageMode, a, b, c, d));
+  }
+
+  noClip(): void {
+    this.surface.clip(null);
   }
 
   /** Every draw() starts without a transform or an unfinished shape. */

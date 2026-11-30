@@ -78,8 +78,12 @@
           <label class="panel-title" for="console">Console</label>
           <textarea id="console" readonly rows="6"></textarea>
 
-          <label class="panel-title" for="input">Input for readInt() and readFloat(), one value per line</label>
+          <label class="panel-title" for="input">Input for readInt(), readFloat() and readString(), one value per line</label>
           <textarea id="input" rows="2" spellcheck="false"></textarea>
+
+          <label class="panel-title" for="files">Files for loadImage() and loadStrings(); they stay in your browser</label>
+          <input type="file" id="files" multiple>
+          <ul id="saved" class="saved" aria-label="Files saved by the program"></ul>
         </div>
       </div>
     </section>

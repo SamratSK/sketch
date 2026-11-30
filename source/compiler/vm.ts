@@ -1,7 +1,7 @@
 // The virtual machine: runs the target code one instruction at a time.
 import type { CodeClass, CodeFunction, CodeProgram, Instruction } from "./code.ts";
 import type { Pos } from "./diagnostics.ts";
-import { type Env, RuntimeError } from "./env.ts";
+import { type Env, ProgramExit, RuntimeError } from "./env.ts";
 import { DivideByZero, evalOp, UNARY_OPS, type Value } from "./op.ts";
 import { defaultValue, elementOf, type Type } from "./types.ts";
 
@@ -87,6 +87,7 @@ export class Vm {
             const result = fn.impl(this.env, values, i.pos!, fn);
             if (fn.result !== "void") stack.push(result);
           } catch (error) {
+            if (error instanceof ProgramExit) throw error;
             throw this.failure(error, i.pos);
           }
           break;

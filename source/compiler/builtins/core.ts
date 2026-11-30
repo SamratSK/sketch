@@ -1,16 +1,9 @@
-// Printing, input, conversions and colour values.
+// Printing, input and conversions.
 import type { Pos } from "../diagnostics.ts";
 import { type Env, RuntimeError } from "../env.ts";
 import { formatValue, toInt } from "../op.ts";
 import { elementOf, type Type } from "../types.ts";
 import { define } from "./registry.ts";
-
-export const channel = (v: number) => Math.max(0, Math.min(255, toInt(v)));
-
-/** Packs channels into a signed 32-bit ARGB value. */
-export function packColor(r: number, g: number, b: number, a = 255): number {
-  return (channel(a) << 24) | (channel(r) << 16) | (channel(g) << 8) | channel(b);
-}
 
 // ---------- printing ----------
 
@@ -88,11 +81,3 @@ function parseRadix(text: string | null, radix: number, pos: Pos): number {
 }
 define("unhex", ["String"], "int", (_, [s], pos) => parseRadix(s, 16, pos));
 define("unbinary", ["String"], "int", (_, [s], pos) => parseRadix(s, 2, pos));
-
-// ---------- colour values ----------
-
-define("color", ["float"], "color", (_, [v]) => packColor(v, v, v));
-define("color", ["float", "float"], "color", (_, [v, a]) => packColor(v, v, v, a));
-define("color", ["float", "float", "float"], "color", (_, [r, g, b]) => packColor(r, g, b));
-define("color", ["float", "float", "float", "float"], "color", (_, [r, g, b, a]) => packColor(r, g, b, a));
-define("color", ["color", "float"], "color", (_, [c, a]) => (c & 0x00ffffff) | (channel(a) << 24));

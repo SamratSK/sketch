@@ -4,5 +4,6 @@ import "./math.ts";
 import "./text.ts";
 import "./collections.ts";
 import "./graphics.ts";
+import "./system.ts";
 
 export * from "./registry.ts";

@@ -1,6 +1,9 @@
 // Everything a built-in function may touch while a program runs.
 import type { Painter } from "../runtime/painter.ts";
 import { Random } from "../runtime/random.ts";
+import {
+  type Control, defaultHost, type Host, type Keyboard, type Mouse, newControl, newKeyboard, newMouse,
+} from "../runtime/system.ts";
 import type { Pos } from "./diagnostics.ts";
 
 export interface Env {
@@ -9,10 +12,19 @@ export interface Env {
   input: string[];
   painter: Painter;
   random: Random;
+  mouse: Mouse;
+  keyboard: Keyboard;
+  control: Control;
+  host: Host;
+  started: number; // host.now() when the program began
 }
 
 export function createEnv(parts: Pick<Env, "out" | "painter"> & Partial<Env>): Env {
-  return { input: [], random: new Random(), ...parts };
+  const host = parts.host ?? defaultHost();
+  return {
+    input: [], random: new Random(), mouse: newMouse(), keyboard: newKeyboard(), control: newControl(),
+    host, started: host.now(), ...parts,
+  };
 }
 
 export class RuntimeError extends Error {
@@ -23,3 +35,6 @@ export class RuntimeError extends Error {
     super(message);
   }
 }
+
+/** Thrown by exit() to leave the program. */
+export class ProgramExit extends Error {}

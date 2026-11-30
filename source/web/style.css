@@ -108,7 +108,7 @@ input[type="checkbox"] { accent-color: var(--action); }
 
 .output { min-width: 0; }
 .stage { background: var(--surface); border-radius: 0.5rem; padding: 1rem; display: grid; place-items: center; min-height: 12rem; overflow: auto; }
-.stage canvas { max-width: 100%; height: auto; }
+.stage canvas { max-width: 100%; height: auto; touch-action: none; }
 .output textarea { display: block; width: 100%; background: var(--surface); color: var(--ink); border: 1px solid var(--edge); border-radius: 0.5rem; padding: 0.75rem; margin-bottom: 1rem; resize: vertical; }
 
 /* Phase tabs */

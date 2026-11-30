@@ -49,7 +49,11 @@ export type Checked = {
 };
 
 /** Functions the system calls; their parameter types are fixed. */
-export const CALLBACKS: Record<string, Type[]> = { setup: [], draw: [] };
+export const CALLBACKS: Record<string, Type[]> = {
+  setup: [], draw: [],
+  mousePressed: [], mouseReleased: [], mouseClicked: [], mouseMoved: [], mouseDragged: [], mouseWheel: ["float"],
+  keyPressed: [], keyReleased: [], keyTyped: [],
+};
 
 export function check(program: Program, diags: Diagnostics): Checked {
   const symbols = new Symbols();
@@ -128,7 +132,8 @@ export function check(program: Program, diags: Diagnostics): Checked {
     const same = globals.get(f.name) ?? [];
     if (f.name in CALLBACKS) {
       const wanted = CALLBACKS[f.name]!;
-      if (info.result !== "void" || info.params.join() !== wanted.join()) {
+      const plain = f.name === "mouseWheel" && info.params.length === 0; // the amount is optional
+      if (info.result !== "void" || (info.params.join() !== wanted.join() && !plain)) {
         error(f.pos, `${f.name} must be declared as void ${f.name}(${wanted.join(", ")})`);
       }
       if (same.length > 0) error(f.pos, `'${f.name}' is declared twice`);

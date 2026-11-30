@@ -79,6 +79,7 @@ let worker: Worker | undefined;
 let canvas: HTMLCanvasElement | undefined;
 let phases: Partial<Record<Tab, string>> = {};
 let failed = false;
+let usesWheel = false;
 
 function setStatus(text: string, isError = false): void {
   status.textContent = text;
@@ -91,8 +92,47 @@ function newCanvas(): HTMLCanvasElement {
   element.width = element.height = 100;
   element.setAttribute("aria-label", "Drawing made by the program");
   element.setAttribute("role", "img");
+  element.tabIndex = 0; // so it can receive the keyboard
+  listen(element);
   stage.replaceChildren(element);
   return element;
+}
+
+/** Sends the mouse and keyboard to the running program. */
+function listen(element: HTMLCanvasElement): void {
+  const post = (event: Extract<ToWorker, { type: "event" }>["event"]) => {
+    if (element === canvas) worker?.postMessage({ type: "event", event } satisfies ToWorker);
+  };
+  const mouse = (type: "mousemove" | "mousedown" | "mouseup") => (e: PointerEvent) => {
+    const box = element.getBoundingClientRect();
+    const x = ((e.clientX - box.left) * element.width) / box.width;
+    const y = ((e.clientY - box.top) * element.height) / box.height;
+    if (type === "mousedown") {
+      element.focus({ preventScroll: true });
+      element.setPointerCapture(e.pointerId); // keep receiving a drag that leaves the canvas
+    }
+    post({ type, x, y, button: Math.max(e.button, 0) });
+  };
+  element.addEventListener("pointermove", mouse("mousemove"));
+  element.addEventListener("pointerdown", mouse("mousedown"));
+  element.addEventListener("pointerup", mouse("mouseup"));
+  element.addEventListener("contextmenu", (e) => e.preventDefault());
+  element.addEventListener(
+    "wheel",
+    (e) => {
+      if (!usesWheel || stopButton.disabled) return; // otherwise let the page scroll
+      e.preventDefault();
+      post({ type: "wheel", amount: Math.sign(e.deltaY) });
+    },
+    { passive: false },
+  );
+  for (const type of ["keydown", "keyup"] as const) {
+    element.addEventListener(type, (e) => {
+      if (e.key === "Tab" || (e.ctrlKey && e.key !== "Control")) return; // leave browser shortcuts alone
+      e.preventDefault(); // arrows and space must not scroll the page
+      if (!e.repeat || type === "keydown") post({ type, key: e.key });
+    });
+  }
 }
 
 function finished(message: string): void {
@@ -124,6 +164,7 @@ function run(): void {
   output.value = "";
   pendingOutput = "";
   phases = {};
+  usesWheel = /\bmouseWheel\s*\(/.test(source.value);
   canvas = newCanvas();
   const offscreen = canvas.transferControlToOffscreen();
 
@@ -152,7 +193,13 @@ function run(): void {
         show();
         return;
       case "animating":
-        return setStatus("Animating. Press Stop to end.");
+      case "waiting": {
+        const keys = /\bkey(Pressed|Released|Typed|Code)?\b/.test(source.value) ? " Click the canvas to use the keyboard." : "";
+        return setStatus((message.type === "animating" ? "Animating." : "Waiting for input.") + keys + " Press Stop to end.");
+      }
+      case "cursor":
+        if (canvas) canvas.style.cursor = message.name;
+        return;
       case "done":
         // The worker stays alive: ending it now would lose a drawing the browser has not shown yet.
         return finished(failed ? (phases.asm ? "Stopped by a runtime error." : "The program did not compile. See the Errors tab.") : "Finished.");
@@ -170,6 +217,7 @@ function run(): void {
     input: byId<HTMLTextAreaElement>("input").value,
     optimize: byId<HTMLInputElement>("optimize").checked,
     canvas: offscreen,
+    screen: { width: window.screen.width, height: window.screen.height },
   };
   worker.postMessage(message, [offscreen]);
   stopButton.disabled = false;

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sketch: a small graphics language and its compiler</title>
+  <meta name="description" content="Write a Processing-style sketch, watch every compiler phase, and run it in the browser.">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/noto-sans-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#playground">Skip to the playground</a>
+
+  <header class="nav">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="./assets/logo.svg" alt="" width="24" height="24">Sketch</a>
+      <ul>
+        <li><a href="#playground">Playground</a></li>
+        <li><a href="#phases">Compiler phases</a></li>
+        <li><a href="#reference">Reference</a></li>
+        <li><a href="https://processing.org/reference/" rel="noreferrer">Processing docs ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero leaves">
+      <img class="leaf leaf-left" src="./assets/leaf-left.webp" alt="" aria-hidden="true">
+      <img class="leaf leaf-right" src="./assets/leaf-right.webp" alt="" aria-hidden="true">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Draw with code you can see through</h1>
+          <p class="lead">Sketch is a small Processing-style language. Write a program, run it, and read every step the compiler takes to get there.</p>
+          <p class="actions">
+            <a class="button" href="#playground">Open the playground <span aria-hidden="true">→</span></a>
+            <a class="quiet" href="#reference">Read the reference</a>
+          </p>
+        </div>
+        <figure class="code-block">
+          <pre id="hero-code" tabindex="0" aria-label="Example program: a moving circle"></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section id="playground" class="wrap section" aria-labelledby="playground-title">
+      <h2 id="playground-title">Playground</h2>
+      <div class="toolbar">
+        <label>Example <select id="example"></select></label>
+        <label class="check"><input type="checkbox" id="optimize" checked> Optimize</label>
+        <span class="spacer"></span>
+        <button type="button" class="button" id="run">Run <span aria-hidden="true">▶</span></button>
+        <button type="button" class="button secondary" id="stop" disabled>Stop</button>
+      </div>
+
+      <div class="workbench">
+        <div>
+          <label class="panel-title" for="source">Program</label>
+          <div class="editor">
+            <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+            <div class="editor-body">
+              <pre class="paint" id="paint" aria-hidden="true"></pre>
+              <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help"></textarea>
+            </div>
+          </div>
+          <p class="help" id="editor-help">Ctrl+Enter runs. Tab indents; press Esc first to move on with Tab.</p>
+        </div>
+
+        <div class="output">
+          <div class="panel-head">
+            <span class="panel-title">Canvas</span>
+            <button type="button" class="link" id="save">Save PNG</button>
+          </div>
+          <div class="stage" id="stage"></div>
+          <p class="status" id="status" role="status">Ready.</p>
+
+          <label class="panel-title" for="console">Console</label>
+          <textarea id="console" readonly rows="6"></textarea>
+
+          <label class="panel-title" for="input">Input for readInt() and readFloat(), one value per line</label>
+          <textarea id="input" rows="2" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="phases" class="wrap section" aria-labelledby="phases-title">
+      <h2 id="phases-title">Compiler phases</h2>
+      <p class="lead">Each tab shows what one phase made from the program you ran last.</p>
+      <div class="tabs" role="tablist" aria-label="Compiler phases">
+        <button type="button" role="tab" id="tab-tokens" data-tab="tokens">Tokens</button>
+        <button type="button" role="tab" id="tab-ast" data-tab="ast">Syntax tree</button>
+        <button type="button" role="tab" id="tab-symbols" data-tab="symbols">Symbol table</button>
+        <button type="button" role="tab" id="tab-tac" data-tab="tac">Three-address code</button>
+        <button type="button" role="tab" id="tab-optimized" data-tab="optimized">Optimization</button>
+        <button type="button" role="tab" id="tab-asm" data-tab="asm">Target code</button>
+        <button type="button" role="tab" id="tab-errors" data-tab="errors">Errors</button>
+      </div>
+      <div class="tabpanel" id="tabpanel" role="tabpanel" tabindex="0">
+        <figure class="code-block" id="before" hidden>
+          <figcaption>Before optimization</figcaption>
+          <pre id="phase-before" tabindex="0"></pre>
+        </figure>
+        <figure class="code-block">
+          <figcaption id="phase-caption" hidden>After optimization</figcaption>
+          <pre id="phase" tabindex="0"></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section id="reference" class="wrap section" aria-labelledby="reference-title">
+      <h2 id="reference-title">Reference</h2>
+      <div id="language" class="reference"></div>
+    </section>
+  </main>
+
+  <footer class="footer leaves">
+    <img class="leaf leaf-left" src="./assets/leaf-left.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="leaf leaf-right" src="./assets/leaf-right.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="brand"><img src="./assets/logo.svg" alt="" width="24" height="24">Sketch</p>
+        <p>A graphics language, its compiler and its virtual machine, written for a compiler design course.</p>
+      </div>
+      <nav aria-label="Playground links">
+        <h2>Playground</h2>
+        <ul>
+          <li><a href="#source">Program editor</a></li>
+          <li><a href="#stage">Drawing canvas</a></li>
+          <li><a href="#console">Console output</a></li>
+          <li><a href="#input">Program input</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Compiler phase links">
+        <h2>Compiler</h2>
+        <ul>
+          <li><a href="#phases" data-open="tokens">Lexical analysis</a></li>
+          <li><a href="#phases" data-open="ast">Syntax analysis</a></li>
+          <li><a href="#phases" data-open="symbols">Semantic analysis</a></li>
+          <li><a href="#phases" data-open="optimized">Code optimization</a></li>
+          <li><a href="#phases" data-open="asm">Target code</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Example links" id="footer-examples">
+        <h2>Examples</h2>
+        <ul></ul>
+      </nav>
+      <nav aria-label="Learning links">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="#reference">Sketch reference</a></li>
+          <li><a href="https://processing.org/reference/" rel="noreferrer">Processing reference ↗</a></li>
+          <li><a href="https://processing.org/examples/" rel="noreferrer">Processing examples ↗</a></li>
+          <li><a href="https://bun.com/docs" rel="noreferrer">Bun documentation ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="wrap legal">Built with TypeScript and Bun. Noto Sans and Fira Code are used under the SIL Open Font License. Leaf images are AI-generated.</p>
+  </footer>
+</body>
+</html>

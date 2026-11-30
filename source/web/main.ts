@@ -1,0 +1,306 @@
+// The page: editor, run controls, canvas, console and the compiler phase tabs.
+import bounce from "../../testcases/examples/bounce.sk" with { type: "text" };
+import mandelbrot from "../../testcases/examples/mandelbrot.sk" with { type: "text" };
+import { listBuiltins } from "../compiler/builtins.ts";
+import type { Phase } from "../compiler/dump.ts";
+import { highlight } from "./highlight.ts";
+import type { FromWorker, ToWorker } from "./protocol.ts";
+
+const BRIEF = `int a;
+int b;
+a = 10;
+b = a + 20 * 2;
+println(b);
+`;
+
+const EXAMPLES = [
+  { name: "Bouncing circle", source: bounce },
+  { name: "Mandelbrot set", source: mandelbrot },
+  { name: "First program", source: BRIEF },
+];
+
+const CONSOLE_LIMIT = 100_000;
+type Tab = Phase | "errors";
+
+function byId<T extends HTMLElement = HTMLElement>(id: string): T {
+  return document.getElementById(id) as T;
+}
+
+const source = byId<HTMLTextAreaElement>("source");
+const paint = byId("paint");
+const gutter = byId("gutter");
+const stage = byId("stage");
+const status = byId("status");
+const output = byId<HTMLTextAreaElement>("console");
+const runButton = byId<HTMLButtonElement>("run");
+const stopButton = byId<HTMLButtonElement>("stop");
+const exampleList = byId<HTMLSelectElement>("example");
+
+// ---------- Highlighted code ----------
+
+function colored(code: string): Node[] {
+  return highlight(code).map((part) => {
+    if (part.kind === "plain") return document.createTextNode(part.text);
+    const span = document.createElement("span");
+    span.className = part.kind;
+    span.textContent = part.text;
+    return span;
+  });
+}
+
+function repaint(): void {
+  // The extra line keeps the last line visible when the text ends with a newline.
+  paint.replaceChildren(...colored(source.value + "\n "));
+  const lines = source.value.split("\n").length;
+  gutter.textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n") + "\n\n";
+  syncScroll();
+}
+
+function syncScroll(): void {
+  paint.scrollTop = gutter.scrollTop = source.scrollTop;
+  paint.scrollLeft = source.scrollLeft;
+}
+
+let escaped = false; // Esc then Tab leaves the editor, so keyboard users are never trapped
+source.addEventListener("input", repaint);
+source.addEventListener("scroll", syncScroll);
+source.addEventListener("keydown", (event) => {
+  if (event.key === "Tab" && !event.shiftKey && !escaped) {
+    event.preventDefault();
+    source.setRangeText("  ", source.selectionStart, source.selectionEnd, "end");
+    repaint();
+  }
+  escaped = event.key === "Escape";
+});
+
+// ---------- Running ----------
+
+let worker: Worker | undefined;
+let canvas: HTMLCanvasElement | undefined;
+let phases: Partial<Record<Tab, string>> = {};
+let failed = false;
+
+function setStatus(text: string, isError = false): void {
+  status.textContent = text;
+  status.classList.toggle("failed", isError);
+}
+
+function newCanvas(): HTMLCanvasElement {
+  // A canvas can be handed to a worker only once, so every run gets a new one.
+  const element = document.createElement("canvas");
+  element.width = element.height = 100;
+  element.setAttribute("aria-label", "Drawing made by the program");
+  element.setAttribute("role", "img");
+  stage.replaceChildren(element);
+  return element;
+}
+
+function finished(message: string): void {
+  stopButton.disabled = true;
+  setStatus(message, failed);
+}
+
+function stop(message: string): void {
+  worker?.terminate();
+  worker = undefined;
+  finished(message);
+}
+
+let pendingOutput = "";
+function print(text: string): void {
+  if (!pendingOutput) {
+    requestAnimationFrame(() => {
+      output.value = (output.value + pendingOutput).slice(-CONSOLE_LIMIT);
+      output.scrollTop = output.scrollHeight;
+      pendingOutput = "";
+    });
+  }
+  pendingOutput = (pendingOutput + text).slice(-CONSOLE_LIMIT);
+}
+
+function run(): void {
+  worker?.terminate();
+  failed = false;
+  output.value = "";
+  pendingOutput = "";
+  phases = {};
+  canvas = newCanvas();
+  const offscreen = canvas.transferControlToOffscreen();
+
+  worker = new Worker("./worker.js", { type: "module" });
+  worker.onmessage = (event: MessageEvent<FromWorker>) => {
+    const message = event.data;
+    switch (message.type) {
+      case "compiled":
+        phases = { ...message.phases, errors: message.errors };
+        if (message.errors) {
+          failed = true;
+          select("errors");
+          setStatus("The program did not compile. See the Errors tab.", true);
+        } else {
+          if (current === "errors") select("tokens");
+          else show();
+          setStatus("Running...");
+        }
+        return;
+      case "output":
+        return print(message.text);
+      case "runtimeError":
+        failed = true;
+        phases.errors = (phases.errors ?? "") + message.text;
+        print(message.text);
+        show();
+        return;
+      case "animating":
+        return setStatus("Animating. Press Stop to end.");
+      case "done":
+        // The worker stays alive: ending it now would lose a drawing the browser has not shown yet.
+        return finished(failed ? (phases.asm ? "Stopped by a runtime error." : "The program did not compile. See the Errors tab.") : "Finished.");
+    }
+  };
+  worker.onerror = (event) => {
+    failed = true;
+    print(`could not run: ${event.message}\n`);
+    stop("The compiler could not start.");
+  };
+
+  const message: ToWorker = {
+    type: "run",
+    source: source.value,
+    input: byId<HTMLTextAreaElement>("input").value,
+    optimize: byId<HTMLInputElement>("optimize").checked,
+    canvas: offscreen,
+  };
+  worker.postMessage(message, [offscreen]);
+  stopButton.disabled = false;
+  setStatus("Compiling...");
+}
+
+runButton.addEventListener("click", run);
+stopButton.addEventListener("click", () => stop("Stopped."));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault();
+    run();
+  }
+});
+
+byId("save").addEventListener("click", () => {
+  if (!canvas) return setStatus("Run a program first, then save its drawing.");
+  // The shown canvas belongs to the worker, so copy it before saving.
+  const copy = document.createElement("canvas");
+  copy.width = canvas.width;
+  copy.height = canvas.height;
+  copy.getContext("2d")!.drawImage(canvas, 0, 0);
+  copy.toBlob((blob) => {
+    if (!blob) return setStatus("The drawing could not be saved.", true);
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "sketch.png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+});
+
+// ---------- Phase tabs ----------
+
+const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+const panel = byId("tabpanel");
+let current: Tab = "tokens";
+
+function show(): void {
+  const view = byId("phase");
+  const compare = current === "optimized";
+  byId("before").hidden = !compare;
+  byId("phase-caption").hidden = !compare;
+  const empty = current === "errors" ? "No errors." : "Run a program to see this phase.";
+  const text = phases[current];
+  view.textContent = text || (phases.errors && current !== "errors" ? "Not reached: fix the errors first." : empty);
+  view.classList.toggle("errors", current === "errors" && Boolean(text));
+  if (compare) byId("phase-before").textContent = phases.tac || empty;
+}
+
+function select(tab: Tab): void {
+  current = tab;
+  for (const button of tabs) {
+    const selected = button.dataset.tab === tab;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    if (selected) panel.setAttribute("aria-labelledby", button.id);
+  }
+  show();
+}
+
+tabs.forEach((button, index) => {
+  button.setAttribute("aria-controls", "tabpanel");
+  button.addEventListener("click", () => select(button.dataset.tab as Tab));
+  button.addEventListener("keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = tabs[(index + step + tabs.length) % tabs.length]!;
+    select(next.dataset.tab as Tab);
+    next.focus();
+  });
+});
+for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-open]")) {
+  link.addEventListener("click", () => select(link.dataset.open as Tab));
+}
+
+// ---------- Examples ----------
+
+function load(index: number): void {
+  stop("Ready.");
+  source.value = EXAMPLES[index]!.source;
+  exampleList.value = String(index);
+  source.scrollTop = source.scrollLeft = 0;
+  repaint();
+}
+
+const footerExamples = document.querySelector("#footer-examples ul")!;
+EXAMPLES.forEach((example, index) => {
+  exampleList.add(new Option(example.name, String(index)));
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = "#playground";
+  link.textContent = example.name;
+  link.addEventListener("click", () => load(index));
+  item.append(link);
+  footerExamples.append(item);
+});
+exampleList.addEventListener("change", () => load(Number(exampleList.value)));
+
+// ---------- Hero and reference ----------
+
+byId("hero-code").append(
+  ...bounce.trim().split("\n").flatMap((line, i) => {
+    const number = document.createElement("span");
+    number.className = "line-number";
+    number.textContent = String(i + 1);
+    return [number, ...colored(line + "\n")];
+  }),
+);
+
+function section(title: string, body: string): HTMLElement {
+  const block = document.createElement("div");
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+  const pre = document.createElement("pre");
+  pre.tabIndex = 0;
+  pre.append(...colored(body));
+  block.append(heading, pre);
+  return block;
+}
+
+const signature = (b: ReturnType<typeof listBuiltins>[number]) =>
+  `${b.name}(${b.params.join(", ")})${b.result === "void" ? "" : ` // ${b.result}`}`;
+const builtins = listBuiltins();
+
+byId("language").append(
+  section("Program shape", `// either plain statements\nint a = 1;\nprintln(a);\n\n// or functions\nvoid setup() { size(200, 200); }\nvoid draw() { }`),
+  section("Types and statements", `int   float   boolean   color\n\nint a, b = 2;\na = b * 3;\nif (a > b) { } else { }\nwhile (a > 0) { a = a - 1; }\nfor (int i = 0; i < 9; i = i + 1) { }`),
+  section("Drawing", builtins.filter((b) => b.graphics).map(signature).join("\n")),
+  section("Console and values", builtins.filter((b) => !b.graphics).map(signature).join("\n")),
+);
+
+load(0);
+select("tokens");

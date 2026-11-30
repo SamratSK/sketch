@@ -92,6 +92,11 @@ draws("rect", FOUR, (p, [x, y, w, h]) => p.rect(x!, y!, w!, h!));
 draws("circle", ["float", "float", "float"], (p, [x, y, d]) => p.ellipse(x!, y!, d!, d!));
 draws("ellipse", FOUR, (p, [x, y, w, h]) => p.ellipse(x!, y!, w!, h!));
 
+/** Every built-in, for the reference on the web page. */
+export function listBuiltins(): Builtin[] {
+  return [...table.values()].flat();
+}
+
 export function exists(name: string): boolean {
   return table.has(name);
 }

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { optimize } from "../compiler/optimizer.ts";
-import { printTac } from "../compiler/tac.ts";
+import { optimize } from "../compiler/optimizer/optimizer.ts";
+import { printTac } from "../compiler/tac/tac.ts";
 import { run, tac } from "./helpers.ts";
 
 const opt = (source: string) => printTac(optimize(tac(source)).functions[0]!);

@@ -1,17 +1,17 @@
 // Runs the compiler phases in order and keeps what each one produced.
-import { checkAssigned } from "./assigned.ts";
-import type { Program } from "./ast.ts";
-import { type Checked, check } from "./checker.ts";
-import type { CodeProgram } from "./code.ts";
-import { generateCode } from "./codegen.ts";
-import { Diagnostics } from "./diagnostics.ts";
-import { lex } from "./lexer.ts";
-import { LIBRARY } from "./library.ts";
-import { optimize } from "./optimizer.ts";
-import { parse } from "./parser.ts";
-import type { TacProgram } from "./tac.ts";
-import { generateTac } from "./tacgen.ts";
-import type { Token } from "./token.ts";
+import { checkAssigned } from "./semantic/assigned.ts";
+import type { Program } from "./parser/ast.ts";
+import { type Checked, check } from "./semantic/checker.ts";
+import type { CodeProgram } from "./codegen/code.ts";
+import { generateCode } from "./codegen/codegen.ts";
+import { Diagnostics } from "./shared/diagnostics.ts";
+import { lex } from "./lexer/lexer.ts";
+import { LIBRARY } from "./builtins/library.ts";
+import { optimize } from "./optimizer/optimizer.ts";
+import { parse } from "./parser/parser.ts";
+import type { TacProgram } from "./tac/tac.ts";
+import { generateTac } from "./tac/tacgen.ts";
+import type { Token } from "./lexer/token.ts";
 
 export type Compilation = {
   tokens: Token[];

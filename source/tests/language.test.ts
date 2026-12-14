@@ -2,7 +2,7 @@
 // optimizer and must print the same thing.
 import { describe, expect, test } from "bun:test";
 import { compile } from "../compiler/pipeline.ts";
-import { RuntimeError } from "../compiler/vm.ts";
+import { RuntimeError } from "../compiler/vm/vm.ts";
 import { run } from "./helpers.ts";
 
 const lines = (...parts: unknown[]) => parts.map((p) => `${p}\n`).join("");

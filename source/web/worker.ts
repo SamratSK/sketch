@@ -1,10 +1,9 @@
 // Compiles and runs one sketch away from the page, so the page never freezes.
 // The page ends a sketch by terminating this worker.
-import { renderDiagnostic, sourceLines } from "../compiler/diagnostics.ts";
-import { dumps } from "../compiler/dump.ts";
-import { createEnv, type Env } from "../compiler/env.ts";
+import { type Diagnostic, renderDiagnostic, sourceLines } from "../compiler/shared/diagnostics.ts";
+import { createEnv, type Env } from "../compiler/vm/env.ts";
 import { compile } from "../compiler/pipeline.ts";
-import { RuntimeError } from "../compiler/vm.ts";
+import { RuntimeError } from "../compiler/vm/vm.ts";
 import { type Files, newFiles, type SavedFile } from "../runtime/files.ts";
 import type { PImage } from "../runtime/image.ts";
 import { Painter } from "../runtime/painter.ts";
@@ -91,11 +90,12 @@ function run({ source, input, optimize, canvas, screen }: Extract<ToWorker, { ty
       output.flush();
     } catch (error) {
       output.flush();
-      const text =
-        error instanceof RuntimeError
-          ? renderDiagnostic({ kind: "runtime", pos: error.pos, message: error.message }, sourceLines(source))
-          : `internal error: ${error instanceof Error ? error.message : String(error)}\n`;
-      send({ type: "runtimeError", text });
+      const diagnostic: Diagnostic | undefined =
+        error instanceof RuntimeError ? { kind: "runtime", pos: error.pos, message: error.message } : undefined;
+      const text = diagnostic
+        ? renderDiagnostic(diagnostic, sourceLines(source))
+        : `internal error: ${error instanceof Error ? error.message : String(error)}\n`;
+      send({ type: "runtimeError", text, diagnostic });
       finish();
     }
   }
@@ -104,7 +104,7 @@ function run({ source, input, optimize, canvas, screen }: Extract<ToWorker, { ty
   let env: Env | undefined;
   guard(() => {
     const result = compile(source, { optimize });
-    send({ type: "compiled", phases: dumps(result), errors: result.diagnostics.render(source) });
+    send({ type: "compiled", diagnostics: result.diagnostics.items });
     if (!result.code) return;
     env = createEnv({
       out: (text: string) => output.write(text),

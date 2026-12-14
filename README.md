@@ -1,64 +1,47 @@
-# Sketch
+<p align="center">
+  <img src="docs/banner.svg" alt="Sketch: a small graphics language, its compiler and its virtual machine" width="100%">
+</p>
 
-A small Processing-style graphics language, with a compiler and virtual machine
-written in TypeScript, and a web page to write, run and inspect programs.
+<p align="center">
+  <a href="https://samratsk.github.io/sketch/"><b>Live site</b></a> ·
+  <a href="https://samratsk.github.io/sketch/playground">Playground</a> ·
+  <a href="https://samratsk.github.io/sketch/compiler">Compiler stages</a> ·
+  <a href="https://samratsk.github.io/sketch/reference">Reference</a> ·
+  <a href="docs/grammar.md">Grammar</a>
+</p>
 
-## Requirements
+Sketch is a small graphics language with its own compiler and virtual machine,
+written in TypeScript for a compiler design course. Programs draw shapes,
+animations and patterns. The web page runs them and shows what each compiler
+stage made along the way.
 
-[Bun](https://bun.com) 1.4 or later. A current Chrome, Edge or Firefox.
+No parser generators and no runtime libraries are used to compile or run a
+program: lexer, parser, semantic analysis, three-address code, optimizer, code
+generator and virtual machine are all in [`source/compiler/`](source/compiler).
 
-## Install, test, run
+## A look around
 
-```
-bun install
-bun test          # unit tests and every program in testcases/
-bun run check     # type check
-bun run dev       # build and serve http://localhost:3000
-bun run build     # static site in dist/ (any static host, e.g. GitHub Pages)
-```
+![Playground: the editor beside the canvas, drawing the Mandelbrot set](screenshots/playground.jpg)
 
-`bun test` writes the input / expected / actual table to `outputs/test-report.txt`.
+![Compiler stages: the syntax tree above the optimizer's before and after](screenshots/compiler-stages.jpg)
 
-## Command line
+![Reference: every built-in with a description](screenshots/reference.jpg)
 
-```
-bun run sketch <file.sk> [flags]
-```
+## What it does
 
-| Flag | Meaning |
-|---|---|
-| `--tokens --ast --symbols --tac --opt --asm` | print that phase |
-| `--all` | write every phase to `outputs/<name>/` |
-| `--no-run` | compile only |
-| `-O0` | do not optimize |
-| `--frames N` | number of `draw()` calls (default 1) |
-| `--draw` | print the drawing calls |
+- **Every stage, visible.** Tokens, syntax tree, symbol table, three-address
+  code, optimization, target code and errors, as chips, cards and trees or as
+  plain text. They update as you type.
+- **A workspace like a code editor.** Drag, split, resize and maximise panels.
+- **An editor that helps.** Suggestions, descriptions on hover, parameter help,
+  go to declaration and errors underlined as you type.
+- **Nearly 400 built-ins.** Shapes, colour, transforms, text, images, mouse,
+  keyboard, files, strings, lists and maps.
+- **A command line** that prints any stage.
 
-`readInt()`, `readFloat()` and `readString()` read piped input:
-`echo 5 | bun run sketch p.sk`. The command line has no screen: drawing is only
-recorded (see `--draw`) and images cannot be loaded.
-Exit status: 0 ok, 1 compile error, 2 runtime error, 64 usage.
+## The language
 
-## Pipeline
-
-| Phase | File in `source/compiler/` |
-|---|---|
-| Lexical analysis | `lexer.ts` |
-| Syntax analysis (grammar: `docs/grammar.md`) | `parser.ts`, `ast.ts` |
-| Semantic analysis and symbol table | `checker.ts`, `assigned.ts`, `symbols.ts` |
-| Three-address code | `tacgen.ts`, `tac.ts` |
-| Optimization | `optimizer.ts` |
-| Target code | `codegen.ts`, `code.ts` |
-| Virtual machine | `vm.ts` |
-| Classes and types | `classes.ts`, `types.ts`, `library.ts` (PVector, written in Sketch) |
-| Built-in functions | `builtins/` |
-
-Drawing, images and program state live in `source/runtime/`; the web page in
-`source/web/`.
-
-## Language
-
-```
+```java
 class Ball {
   float x, speed = 2;
   void move() { x = (x + speed) % width; }
@@ -83,43 +66,82 @@ void draw() {
 A program is either plain statements, or global declarations with `setup()`,
 `draw()` and mouse or keyboard callbacks.
 
-- **Types:** `boolean byte char color int float double String`, arrays,
-  classes with inheritance, `ArrayList<T>`, `HashMap<K,V>`, `IntList`,
-  `FloatList`, `StringList`, `IntDict`, `FloatDict`, `StringDict`, `PVector`,
-  `PImage`, `PGraphics`, `PFont`, `PrintWriter`, `BufferedReader`.
+- **Types:** `boolean byte char color int float double String`, arrays, classes
+  with inheritance, `ArrayList<T>`, `HashMap<K,V>`, `IntList`, `FloatList`,
+  `StringList`, `IntDict`, `FloatDict`, `StringDict`, `PVector`, `PImage`,
+  `PGraphics`, `PFont`, `PrintWriter`, `BufferedReader`.
 - **Statements:** `if`, `while`, `for`, `for (x : list)`, `switch`, `break`,
   `continue`, `return`, all assignment operators, `++ --`.
-- **Library:** math, random and noise, strings, arrays, 2D shapes and curves,
-  transforms, colour, text, images and pixels, mouse, keyboard, time, files.
 
-The web page lists every built-in function. The grammar is in
-`docs/grammar.md`.
+## Run it yourself
 
-### Differences from Processing
+Needs [Bun](https://bun.com) 1.4 or later and a current Chrome, Edge or Firefox.
 
-- `color` is its own type: `fill(c)` and `fill(128)` are told apart by type.
-- `==` on two Strings compares their text.
-- `readInt()`, `readFloat()` and `readString()` read the input box.
-- Files are chosen on the page; saved files are offered as downloads.
-- Lists use one set of methods: `IntList` is `ArrayList<int>`.
-- Not included: 3D, shaders, `PShape`, JSON, XML, tables, exceptions,
-  interfaces, `import`, threads, window functions, `long`, static fields,
-  `do`-`while`, `Object`, nested classes, casts to a class, the `f` suffix on
-  numbers.
-- `bezierDetail()`, `curveDetail()`, `smooth()` and `noSmooth()` do nothing.
-- `blendMode()` has no `SUBTRACT` or `REPLACE` (`blend()` has both).
+```bash
+bun install
+bun run dev       # build and serve http://localhost:3000
+bun test          # unit tests and every program in testcases/
+bun run check     # type check
+bun run build     # static site in dist/
+```
 
-## Optimizations
+`bun test` writes an input, expected and actual table to
+`outputs/test-report.txt`.
+
+### Command line
+
+```bash
+bun run sketch testcases/valid/arithmetic.sk --tac --opt
+```
+
+| Flag | Meaning |
+|---|---|
+| `--tokens --ast --symbols --tac --opt --asm` | print that stage |
+| `--all` | write every stage to `outputs/<name>/` |
+| `--no-run` | compile only |
+| `-O0` | do not optimize |
+| `--frames N` | number of `draw()` calls (default 1) |
+| `--draw` | print the drawing calls |
+
+`readInt()`, `readFloat()` and `readString()` read piped input:
+`echo 5 | bun run sketch program.sk`. The command line has no screen: drawing is
+only recorded (see `--draw`) and images cannot be loaded. Exit status: 0 ok,
+1 compile error, 2 runtime error, 64 usage.
+
+## How it is built
+
+```
+source -> lexer -> parser -> semantic analysis -> three-address code
+       -> optimizer -> code generator -> virtual machine -> canvas
+```
+
+| Phase | Folder in `source/compiler/` |
+|---|---|
+| Lexical analysis | `lexer/`: tokens and the lexer |
+| Syntax analysis ([grammar](docs/grammar.md)) | `parser/`: syntax tree, recursive descent parser, tree printer |
+| Semantic analysis and symbol table | `semantic/`: checker, definite assignment, classes, symbols |
+| Three-address code | `tac/` |
+| Optimization | `optimizer/` |
+| Target code | `codegen/`: instruction set and code generator |
+| Virtual machine | `vm/`: the machine and what a running program holds |
+| Built-in functions | `builtins/`, with `library.ts` (PVector, written in Sketch) |
+| Used by several phases | `shared/`: errors, types, operations |
+
+`pipeline.ts` runs the phases in order and `dump.ts` prints what each one made.
+Drawing, images and program state are in `source/runtime/`; the web page is in
+`source/web/`.
+
+### Optimizations
 
 Constant folding, constant and copy propagation, algebraic simplification,
 common-subexpression elimination (within a basic block) and dead-code
 elimination. Calling a function of the program forgets what was known about
 global variables; array elements and fields are never remembered.
 
-## Target machine
+### Target machine
 
-A stack machine. Global variables and the current function's locals are
-numbered slots.
+A stack machine. Global variables and the current function's locals are numbered
+slots.
 
 | Instruction | Effect |
 |---|---|
@@ -138,18 +160,56 @@ numbered slots.
 | `NEW c` | new object of class `c` |
 | `GETF i` / `PUTF i` | read / write field `i` |
 
-## Errors
+### Errors
 
-Lexical, syntax, semantic and runtime errors each show line, column, the source
+Lexical, syntax, semantic and runtime errors each show the line, column, source
 line and a caret. No target code is produced if compilation fails.
+
+## Rules and limits
+
+- `color` is its own type: `fill(c)` and `fill(128)` are told apart by type.
+- `==` on two Strings compares their text.
+- `readInt()`, `readFloat()` and `readString()` read the input panel.
+- Files are chosen on the page; saved files are offered as downloads.
+- Lists use one set of methods: `IntList` is `ArrayList<int>`.
+- Not included: 3D, shaders, `PShape`, JSON, XML, tables, exceptions,
+  interfaces, `import`, threads, window functions, `long`, static fields,
+  `do`-`while`, `Object`, nested classes, casts to a class, the `f` suffix on
+  numbers.
+- `bezierDetail()`, `curveDetail()`, `smooth()` and `noSmooth()` do nothing.
+- `blendMode()` has no `SUBTRACT` or `REPLACE` (`blend()` has both).
+
+## The web page
+
+| Address | Page |
+|---|---|
+| `/` | start page |
+| `/playground` | editor, canvas, console, input and files |
+| `/compiler/<stage>` | editor and one panel per stage: `tokens ast symbols tac optimization target errors` |
+| `/reference/<section>` | the language and every built-in, with search |
+
+The addresses are real paths, handled by a small router on the History API. The
+page uses two libraries, [Monaco](https://microsoft.github.io/monaco-editor/)
+for the editor and [Dockview](https://dockview.dev/) for the panels. Neither
+takes any part in compiling.
+
+## Publishing
+
+`.github/workflows/pages.yml` type checks, tests, builds and publishes the site
+to GitHub Pages on every push to `main`. Turn it on once under **Settings →
+Pages → Source: GitHub Actions**.
 
 ## Folders
 
 ```
 source/       compiler, runtime, web page, tests
 testcases/    valid, invalid and example programs
-outputs/      generated phase dumps and test report
 screenshots/  pictures of the web page
-docs/         grammar, design and plans
+docs/         grammar, design, plans and the banner
 scripts/      build and local server
 ```
+
+## Credits
+
+Noto Sans and Fira Code are used under the SIL Open Font License. Monaco and
+Dockview are MIT licensed. The leaf images are AI-generated.

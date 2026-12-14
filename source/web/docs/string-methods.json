@@ -1,0 +1,19 @@
+{
+  "String.length": { "doc": "Returns the number of characters in the string.", "params": [[]] },
+  "String.charAt": { "doc": "Returns the character at index as a char. The index must be from 0 to length minus one, or it is an error.", "params": [["index"]] },
+  "String.substring": { "doc": "Returns the text from begin to the end, or from begin up to end, not including end. A range outside the string is an error.", "params": [["begin"], ["begin", "end"]] },
+  "String.indexOf": { "doc": "Returns the position of the first match, or -1 if there is none. The optional second number is the position to start searching from.", "params": [["text"], ["c"], ["text", "from"]] },
+  "String.lastIndexOf": { "doc": "Returns the position of the last match, or -1 if there is none.", "params": [["text"], ["c"]] },
+  "String.equals": { "doc": "Returns true if the other string has exactly the same text.", "params": [["other"]] },
+  "String.equalsIgnoreCase": { "doc": "Like equals(), but letter case is ignored.", "params": [["other"]] },
+  "String.compareTo": { "doc": "Returns -1, 0 or 1 according to whether this string sorts before, equal to, or after the other.", "params": [["other"]] },
+  "String.contains": { "doc": "Returns true if the given text occurs anywhere in this string.", "params": [["text"]] },
+  "String.startsWith": { "doc": "Returns true if this string begins with the given text.", "params": [["prefix"]] },
+  "String.endsWith": { "doc": "Returns true if this string ends with the given text.", "params": [["suffix"]] },
+  "String.isEmpty": { "doc": "Returns true if the string has no characters.", "params": [[]] },
+  "String.toUpperCase": { "doc": "Returns a copy of the string in upper case.", "params": [[]] },
+  "String.toLowerCase": { "doc": "Returns a copy of the string in lower case.", "params": [[]] },
+  "String.trim": { "doc": "Returns a copy without the whitespace at either end.", "params": [[]] },
+  "String.replace": { "doc": "Returns a copy with every occurrence of the target replaced by the replacement.", "params": [["target", "replacement"], ["target", "replacement"]] },
+  "String.toCharArray": { "doc": "Returns the characters as an array of char codes, one per character.", "params": [[]] }
+}

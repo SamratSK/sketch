@@ -1,0 +1,18 @@
+{
+  "HashMap.put": { "doc": "Stores a value under a key, replacing any earlier value for that key.", "params": [["key", "value"]] },
+  "HashMap.set": { "doc": "Stores a value under a key, replacing any earlier value for that key. Same as put().", "params": [["key", "value"]] },
+  "HashMap.get": { "doc": "Returns the value stored for the key. A missing key gives null for text and object values, but is a runtime error for number values.", "params": [["key"]] },
+  "HashMap.containsKey": { "doc": "Returns true if the key is in the map.", "params": [["key"]] },
+  "HashMap.hasKey": { "doc": "Same as containsKey(key): true if the key is in the map.", "params": [["key"]] },
+  "HashMap.remove": { "doc": "Removes the key and its value if present. Does nothing otherwise.", "params": [["key"]] },
+  "HashMap.size": { "doc": "Returns the number of keys in the map.", "params": [[]] },
+  "HashMap.isEmpty": { "doc": "Returns true if the map has no keys.", "params": [[]] },
+  "HashMap.clear": { "doc": "Removes all keys and values from the map.", "params": [[]] },
+  "HashMap.keySet": { "doc": "Returns a new array of the keys, in the order they were added.", "params": [[]] },
+  "HashMap.keyArray": { "doc": "Same as keySet(): returns a new array of the keys, in the order they were added.", "params": [[]] },
+  "HashMap.values": { "doc": "Returns a new array of the values, in the same order as the keys.", "params": [[]] },
+  "HashMap.valueArray": { "doc": "Same as values(): returns a new array of the values, in the same order as the keys.", "params": [[]] },
+  "HashMap.add": { "doc": "Adds amount to the number stored for the key. A missing key starts from 0.", "params": [["key", "amount"], ["key", "amount"]] },
+  "HashMap.sub": { "doc": "Subtracts amount from the number stored for the key. A missing key starts from 0.", "params": [["key", "amount"], ["key", "amount"]] },
+  "HashMap.increment": { "doc": "Adds 1 to the number stored for the key. A missing key starts from 0.", "params": [["key"], ["key"]] }
+}

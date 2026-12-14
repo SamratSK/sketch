@@ -1,0 +1,23 @@
+{
+  "createGraphics": {
+    "doc": "Makes an off-screen buffer of width by height pixels, starting transparent. Draw on it between beginDraw() and endDraw(), then draw it with image().",
+    "params": [
+      [
+        "width",
+        "height"
+      ]
+    ]
+  },
+  "PGraphics.beginDraw": {
+    "doc": "Starts a drawing session on an off-screen buffer and resets its transform.",
+    "params": [
+      []
+    ]
+  },
+  "PGraphics.endDraw": {
+    "doc": "Ends the drawing session and stores the result, so the buffer can be drawn with image().",
+    "params": [
+      []
+    ]
+  }
+}

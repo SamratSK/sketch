@@ -1,8 +1,8 @@
 // The running program: mouse, keyboard, the draw loop and the clock.
-import { ProgramExit, RuntimeError } from "../env.ts";
+import { ProgramExit, RuntimeError } from "../vm/env.ts";
 import { define, variable, group } from "./registry.ts";
 
-group("Loop, mouse, keyboard and time");
+group("Loop, time and cursor");
 
 const flag = (b: boolean) => (b ? 1 : 0);
 

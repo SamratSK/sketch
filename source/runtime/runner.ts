@@ -1,8 +1,8 @@
 // The order a sketch runs in: top level, then setup() once, then draw() per
 // frame, with mouse and keyboard callbacks in between.
-import type { CodeProgram } from "../compiler/code.ts";
-import { type Env, ProgramExit } from "../compiler/env.ts";
-import { Vm } from "../compiler/vm.ts";
+import type { CodeProgram } from "../compiler/codegen/code.ts";
+import { type Env, ProgramExit } from "../compiler/vm/env.ts";
+import { Vm } from "../compiler/vm/vm.ts";
 import { type InputEvent, keyValues } from "./system.ts";
 
 const CALLBACK_NAMES = [

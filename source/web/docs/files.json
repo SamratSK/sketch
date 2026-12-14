@@ -1,0 +1,14 @@
+{
+  "loadStrings": { "doc": "Returns the lines of a text file added with the Files button. If the file is missing, prints a message and returns null.", "params": [["name"]] },
+  "saveStrings": { "doc": "Saves an array of strings to a text file, one string per line, offered for download.", "params": [["name", "lines"]] },
+  "loadBytes": { "doc": "Returns the bytes of a file added with the Files button, each from -128 to 127. If the file is missing, prints a message and returns null.", "params": [["name"]] },
+  "saveBytes": { "doc": "Saves an array of bytes to a file offered for download.", "params": [["name", "bytes"]] },
+  "createWriter": { "doc": "Makes a text writer for a new file. The text is kept in memory until close(), which saves the file for download.", "params": [["name"]] },
+  "PrintWriter.print": { "doc": "Adds text to the writer's file with no line break. Other values are printed as text.", "params": [["value"]] },
+  "PrintWriter.println": { "doc": "Adds text to the writer's file followed by a line break. With no value it adds an empty line.", "params": [["value"], []] },
+  "PrintWriter.flush": { "doc": "Does nothing. The text stays in memory until close().", "params": [[]] },
+  "PrintWriter.close": { "doc": "Saves the writer's text as a file offered for download. Closing a second time does nothing.", "params": [[]] },
+  "createReader": { "doc": "Opens a text file added with the Files button for reading line by line. If the file is missing, prints a message and returns null.", "params": [["name"]] },
+  "BufferedReader.readLine": { "doc": "Returns the next line of the file, or null after the last line.", "params": [[]] },
+  "BufferedReader.close": { "doc": "Does nothing. The file is read in full when it is opened.", "params": [[]] }
+}

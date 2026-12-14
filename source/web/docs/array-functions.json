@@ -1,0 +1,127 @@
+{
+  "append": {
+    "doc": "Returns a new array with the value added at the end. The original array is not changed.",
+    "params": [
+      [
+        "array",
+        "value"
+      ]
+    ]
+  },
+  "shorten": {
+    "doc": "Returns a new array without its last element.",
+    "params": [
+      [
+        "array"
+      ]
+    ]
+  },
+  "reverse": {
+    "doc": "Returns a new array with the elements in reverse order.",
+    "params": [
+      [
+        "array"
+      ]
+    ]
+  },
+  "concat": {
+    "doc": "Returns a new array holding the elements of the first array followed by those of the second.",
+    "params": [
+      [
+        "first",
+        "second"
+      ]
+    ]
+  },
+  "expand": {
+    "doc": "Returns a new, longer array: twice the length by default, or the given size. New slots hold 0 for numbers and null for other types.",
+    "params": [
+      [
+        "array"
+      ],
+      [
+        "array",
+        "size"
+      ]
+    ]
+  },
+  "sort": {
+    "doc": "Returns a new sorted array, smallest first. Text is sorted by character order.",
+    "params": [
+      [
+        "values"
+      ],
+      [
+        "values"
+      ],
+      [
+        "values"
+      ],
+      [
+        "values"
+      ],
+      [
+        "values"
+      ],
+      [
+        "values"
+      ]
+    ]
+  },
+  "splice": {
+    "doc": "Returns a new array with a value, or the elements of another array, inserted at the index.",
+    "params": [
+      [
+        "array",
+        "value",
+        "index"
+      ],
+      [
+        "array",
+        "values",
+        "index"
+      ]
+    ]
+  },
+  "subset": {
+    "doc": "Returns a new array of count elements starting at start. Without a count, returns all elements from start to the end.",
+    "params": [
+      [
+        "array",
+        "start"
+      ],
+      [
+        "array",
+        "start",
+        "count"
+      ]
+    ]
+  },
+  "arrayCopy": {
+    "doc": "Copies elements between arrays in place and returns nothing, from the start unless positions are given. A range outside either array is an error.",
+    "params": [
+      [
+        "source",
+        "target"
+      ],
+      [
+        "source",
+        "target",
+        "count"
+      ],
+      [
+        "source",
+        "sourceStart",
+        "target",
+        "targetStart",
+        "count"
+      ]
+    ]
+  },
+  "array.length": {
+    "doc": "Returns the number of elements in the array.",
+    "params": [
+      []
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "random": { "doc": "Returns a random float from 0 up to but not including high. With two numbers, from low up to but not including high.", "params": [["high"], ["low", "high"]] },
+  "randomSeed": { "doc": "Sets the seed of the random generator, so the same seed gives the same sequence of random values.", "params": [["seed"]] },
+  "randomGaussian": { "doc": "Returns a random float with a normal distribution: mean 0 and standard deviation 1.", "params": [[]] },
+  "noise": { "doc": "Returns smooth noise from 0 to 1 for one, two or three coordinates. Nearby inputs give nearby results.", "params": [["x"], ["x", "y"], ["x", "y", "z"]] },
+  "noiseSeed": { "doc": "Sets the seed of the noise pattern, so the same seed gives the same noise.", "params": [["seed"]] },
+  "noiseDetail": { "doc": "Sets how many octaves of noise are layered, from 1 to 16, and optionally the falloff between octaves (default 0.5).", "params": [["octaves"], ["octaves", "falloff"]] }
+}

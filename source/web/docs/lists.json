@@ -1,0 +1,22 @@
+{
+  "ArrayList.add": { "doc": "Adds a value to the end of the list, or inserts it at an index from 0 up to the size. A bad index is an error.", "params": [["value"], ["index", "value"]] },
+  "ArrayList.append": { "doc": "Adds a value to the end of the list. Same as add(value).", "params": [["value"]] },
+  "ArrayList.get": { "doc": "Returns the element at index. An index outside the list is an error.", "params": [["index"]] },
+  "ArrayList.set": { "doc": "Replaces the element at index with the value. An index outside the list is an error.", "params": [["index", "value"]] },
+  "ArrayList.remove": { "doc": "Removes the element at index and returns it. An index outside the list is an error.", "params": [["index"]] },
+  "ArrayList.size": { "doc": "Returns the number of elements in the list.", "params": [[]] },
+  "ArrayList.isEmpty": { "doc": "Returns true if the list has no elements.", "params": [[]] },
+  "ArrayList.clear": { "doc": "Removes all elements from the list.", "params": [[]] },
+  "ArrayList.contains": { "doc": "Returns true if the value is in the list.", "params": [["value"]] },
+  "ArrayList.hasValue": { "doc": "Same as contains(value): true if the value is in the list.", "params": [["value"]] },
+  "ArrayList.indexOf": { "doc": "Returns the index of the first matching value, or -1 if the value is not in the list.", "params": [["value"]] },
+  "ArrayList.reverse": { "doc": "Reverses the order of the list in place.", "params": [[]] },
+  "ArrayList.shuffle": { "doc": "Puts the elements into a random order, in place.", "params": [[]] },
+  "ArrayList.array": { "doc": "Returns a new array holding the list's elements.", "params": [[]] },
+  "ArrayList.sort": { "doc": "Sorts the list in place, smallest first. Text is sorted by character order.", "params": [[], [], [], []] },
+  "ArrayList.sortReverse": { "doc": "Sorts the list in place, largest first.", "params": [[], [], [], []] },
+  "ArrayList.max": { "doc": "Returns the largest element. An empty list is an error.", "params": [[], [], []] },
+  "ArrayList.min": { "doc": "Returns the smallest element. An empty list is an error.", "params": [[], [], []] },
+  "ArrayList.sum": { "doc": "Returns the total of the elements, as int, float or double to match the list.", "params": [[], [], []] },
+  "ArrayList.increment": { "doc": "Adds 1 to the element at index. An index outside the list is an error.", "params": [["index"], ["index"], ["index"]] }
+}

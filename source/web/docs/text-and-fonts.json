@@ -1,0 +1,13 @@
+{
+  "text": { "doc": "Draws the value as text at (x, y), placed by textAlign(). With four numbers the text wraps inside a box. A float shows at most three decimals.", "params": [["value", "x", "y"], ["value", "x", "y", "width", "height"], ["value", "x", "y"], ["value", "x", "y", "width", "height"], ["value", "x", "y"], ["value", "x", "y", "width", "height"], ["value", "x", "y"], ["value", "x", "y", "width", "height"]] },
+  "textSize": { "doc": "Sets the font size in pixels for later text. It must be above 0.", "params": [["size"]] },
+  "textAlign": { "doc": "Sets horizontal alignment to LEFT (the default), CENTER or RIGHT, and optionally vertical alignment to TOP, CENTER, BOTTOM or BASELINE.", "params": [["horizontal"], ["horizontal", "vertical"]] },
+  "textStyle": { "doc": "Sets the font style: NORMAL, BOLD, ITALIC or BOLDITALIC.", "params": [["style"]] },
+  "textLeading": { "doc": "Sets the distance in pixels between lines of multi-line text. The default is 1.25 times the font size.", "params": [["leading"]] },
+  "textWidth": { "doc": "Returns the width in pixels of a string or character in the current font. For multi-line text, the widest line.", "params": [["value"], ["c"]] },
+  "textAscent": { "doc": "Returns the height above the baseline in pixels, estimated as 0.8 times the font size.", "params": [[]] },
+  "textDescent": { "doc": "Returns the height below the baseline in pixels, estimated as 0.2 times the font size.", "params": [[]] },
+  "createFont": { "doc": "Makes a font from a family name and a size in pixels. No font file is loaded; the name is used as a font family on the page.", "params": [["name", "size"]] },
+  "loadFont": { "doc": "Makes a 12 pixel font from a family name. No font file is loaded; the name is used as a font family on the page.", "params": [["name"]] },
+  "textFont": { "doc": "Sets the font for later text, optionally at a new size in pixels.", "params": [["font"], ["font", "size"]] }
+}

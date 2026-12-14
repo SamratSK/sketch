@@ -1,0 +1,11 @@
+{
+  "int": { "doc": "Converts text to an int by dropping any fraction. Text that is not a number gives 0. An array gives a new int array.", "params": [["text"], ["texts"]] },
+  "float": { "doc": "Converts text to a float. Text that is not a number, or is empty, gives NaN. An array gives a new float array.", "params": [["text"], ["texts"]] },
+  "double": { "doc": "Converts text to a double. Text that is not a number, or is empty, gives NaN.", "params": [["text"]] },
+  "boolean": { "doc": "Converts text to true if it is 'true' (ignoring case), otherwise false. Converts an int to true unless it is 0.", "params": [["text"], ["value"]] },
+  "str": { "doc": "Converts a value to text, or each element of an array to text, giving a new array of strings.", "params": [["value"], ["values"], ["values"], ["values"], ["values"], ["values"], ["values"]] },
+  "hex": { "doc": "Returns the uppercase hex digits of a value: 8 for an int or colour, 2 for a byte, 4 for a char, or the digit count given.", "params": [["value"], ["value", "digits"], ["c"], ["value"], ["c"]] },
+  "unhex": { "doc": "Converts up to 8 hex digits to an int. Any other text is a runtime error.", "params": [["text"]] },
+  "binary": { "doc": "Returns the binary digits of a value: 32 for an int or colour, 8 for a byte, 16 for a char, or the digit count given.", "params": [["value"], ["value", "digits"], ["value"], ["c"], ["c"]] },
+  "unbinary": { "doc": "Converts up to 32 binary digits (0 and 1) to an int. Any other text is a runtime error.", "params": [["text"]] }
+}

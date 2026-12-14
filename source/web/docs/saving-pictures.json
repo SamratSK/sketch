@@ -1,0 +1,19 @@
+{
+  "save": {
+    "doc": "Saves the canvas as a picture file offered for download. A sketch may save at most 200 files.",
+    "params": [
+      [
+        "name"
+      ]
+    ]
+  },
+  "saveFrame": {
+    "doc": "Saves the canvas as a picture. With no name the file is screen plus the zero-padded frame count and .png; in a name, the hash marks become the frame count.",
+    "params": [
+      [],
+      [
+        "name"
+      ]
+    ]
+  }
+}

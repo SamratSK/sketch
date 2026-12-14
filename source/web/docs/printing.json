@@ -1,0 +1,5 @@
+{
+  "print": { "doc": "Prints a value to the console without starting a new line.", "params": [["value"]] },
+  "println": { "doc": "Prints a value to the console and starts a new line. With no value, prints an empty line.", "params": [["value"], []] },
+  "printArray": { "doc": "Prints each element of an array to the console on its own line, prefixed with its index. A null array prints null.", "params": [["values"]] }
+}

@@ -1,0 +1,5 @@
+{
+  "readInt": { "doc": "Reads the next line of input as a whole number that fits in an int. Other text, or no input left, is a runtime error.", "params": [[]] },
+  "readFloat": { "doc": "Reads the next line of input as a float. Text that is not a number, or no input left, is a runtime error.", "params": [[]] },
+  "readString": { "doc": "Reads the next line of input as text, unchanged. With no input left, it is a runtime error.", "params": [[]] }
+}

@@ -1,0 +1,13 @@
+{
+  "setup": { "doc": "Runs once when the sketch starts, before the first draw(). Put one-time setup here, such as size().", "params": [[]] },
+  "draw": { "doc": "Runs once per frame, 60 times a second at most, after setup(). Stops while noLoop() is in effect.", "params": [[]] },
+  "mousePressed": { "doc": "Runs when a mouse button goes down. Read mouseX, mouseY and mouseButton inside it.", "params": [[]] },
+  "mouseReleased": { "doc": "Runs when the mouse button that was pressed is released.", "params": [[]] },
+  "mouseClicked": { "doc": "Runs after a button is released, but only if the mouse was not dragged while it was held down.", "params": [[]] },
+  "mouseMoved": { "doc": "Runs when the mouse moves while no button is held down.", "params": [[]] },
+  "mouseDragged": { "doc": "Runs when the mouse moves while a button is held down.", "params": [[]] },
+  "mouseWheel": { "doc": "Runs when the mouse wheel turns. The amount is the wheel movement reported by the browser; the parameter may be left out.", "params": [["amount"]] },
+  "keyPressed": { "doc": "Runs when a key goes down. Read key or keyCode inside it to see which key.", "params": [[]] },
+  "keyReleased": { "doc": "Runs when a key is released.", "params": [[]] },
+  "keyTyped": { "doc": "Runs when a key that makes a character is pressed. Arrow keys and other coded keys do not trigger it.", "params": [[]] }
+}

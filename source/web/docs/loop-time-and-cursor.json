@@ -1,0 +1,17 @@
+{
+  "noLoop": { "doc": "Stops draw() from running every frame. It runs again only after loop(), or once more after redraw().", "params": [[]] },
+  "loop": { "doc": "Starts draw() running every frame again after noLoop().", "params": [[]] },
+  "redraw": { "doc": "Runs draw() once more, even while noLoop() has stopped the loop.", "params": [[]] },
+  "exit": { "doc": "Ends the sketch at once; no statement after it runs.", "params": [[]] },
+  "frameRate": { "doc": "Sets the most frames per second draw() may run at. The value must be above 0; the page's screen refresh (about 60) still caps it.", "params": [["rate"]] },
+  "delay": { "doc": "Pauses the sketch for the given number of milliseconds, at most 10000. Nothing is drawn meanwhile.", "params": [["ms"]] },
+  "cursor": { "doc": "Shows the normal arrow cursor, or with a kind shows ARROW, CROSS, TEXT, WAIT, HAND or MOVE. Other numbers give the arrow.", "params": [[], ["kind"]] },
+  "noCursor": { "doc": "Hides the mouse cursor over the canvas.", "params": [[]] },
+  "millis": { "doc": "Returns the milliseconds elapsed since the sketch started, as an int.", "params": [[]] },
+  "year": { "doc": "Returns the current year from the computer's clock.", "params": [[]] },
+  "month": { "doc": "Returns the current month from the computer's clock, from 1 (January) to 12.", "params": [[]] },
+  "day": { "doc": "Returns the current day of the month from the computer's clock, from 1 to 31.", "params": [[]] },
+  "hour": { "doc": "Returns the current hour from the computer's clock, from 0 to 23.", "params": [[]] },
+  "minute": { "doc": "Returns the current minute from the computer's clock, from 0 to 59.", "params": [[]] },
+  "second": { "doc": "Returns the current second from the computer's clock, from 0 to 59.", "params": [[]] }
+}

@@ -20,14 +20,14 @@ println(b);
 export const HERO = bounce;
 
 export const EXAMPLES = [
-  { name: "Bouncing circle", source: bounce },
-  { name: "Mandelbrot set", source: mandelbrot },
-  { name: "Recursive tree", source: tree },
-  { name: "Koch snowflake", source: snowflake },
-  { name: "Particle fountain", source: particles },
-  { name: "Noise hills", source: waves },
-  { name: "Game of Life", source: life },
-  { name: "Paint", source: paint },
-  { name: "Image filters", source: filters },
-  { name: "First program", source: FIRST },
+  { id: "bounce", name: "Bouncing circle", source: bounce },
+  { id: "mandelbrot", name: "Mandelbrot set", source: mandelbrot },
+  { id: "tree", name: "Recursive tree", source: tree },
+  { id: "snowflake", name: "Koch snowflake", source: snowflake },
+  { id: "particles", name: "Particle fountain", source: particles },
+  { id: "waves", name: "Noise hills", source: waves },
+  { id: "life", name: "Game of Life", source: life },
+  { id: "paint", name: "Paint", source: paint },
+  { id: "filters", name: "Image filters", source: filters },
+  { id: "first", name: "First program", source: FIRST },
 ];

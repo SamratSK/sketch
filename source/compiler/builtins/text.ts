@@ -1,9 +1,9 @@
 // Strings: methods such as s.length() and functions such as join() and nf().
-import type { Pos } from "../diagnostics.ts";
-import { RuntimeError } from "../env.ts";
+import type { Pos } from "../shared/diagnostics.ts";
+import { RuntimeError } from "../vm/env.ts";
 import { define, method, group } from "./registry.ts";
 
-group("Strings");
+group("String methods");
 
 const flag = (b: boolean) => (b ? 1 : 0);
 
@@ -52,7 +52,8 @@ method("String", "replace", ["char", "char"], "String", (_, [s, a, b]) =>
 );
 method("String", "toCharArray", [], "char[]", (_, [s]) => Array.from({ length: s.length }, (_, i) => s.charCodeAt(i)));
 
-// ---------- Processing's string functions ----------
+// ---------- string functions ----------
+group("String functions");
 
 define("join", ["String[]", "String"], "String", (_, [list, sep], pos) => need<string[]>(list, pos).join(need(sep, pos)));
 define("join", ["String[]", "char"], "String", (_, [list, c], pos) => need<string[]>(list, pos).join(String.fromCharCode(c)));

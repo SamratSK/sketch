@@ -2,7 +2,7 @@
 // without optimization.
 import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
-import { createEnv } from "../compiler/env.ts";
+import { createEnv } from "../compiler/vm/env.ts";
 import { compile } from "../compiler/pipeline.ts";
 import { newImage } from "../runtime/image.ts";
 import { Painter } from "../runtime/painter.ts";

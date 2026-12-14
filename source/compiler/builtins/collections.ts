@@ -1,12 +1,12 @@
 // Arrays, ArrayList (also IntList, FloatList, StringList) and HashMap
 // (also IntDict, FloatDict, StringDict).
-import type { Pos } from "../diagnostics.ts";
-import { RuntimeError } from "../env.ts";
-import { toInt } from "../op.ts";
-import { defaultValue, elementOf, splitGeneric, type Type } from "../types.ts";
+import type { Pos } from "../shared/diagnostics.ts";
+import { RuntimeError } from "../vm/env.ts";
+import { toInt } from "../shared/op.ts";
+import { defaultValue, elementOf, splitGeneric, type Type } from "../shared/types.ts";
 import { define, method, group } from "./registry.ts";
 
-group("Arrays, lists and maps");
+group("Array functions");
 
 export const MAX_ELEMENTS = 10_000_000;
 const flag = (b: boolean) => (b ? 1 : 0);
@@ -74,6 +74,7 @@ define("arrayCopy", ["T[]", "int", "T[]", "int", "int"], "void", (_, [a, i, b, j
 method("T[]", "length", [], "int", (_, [a]) => a.length); // what `a.length` calls
 
 // ---------- lists ----------
+group("Lists");
 
 const LIST = "ArrayList<T>";
 
@@ -134,6 +135,7 @@ for (const type of ["int", "float", "double", "String"]) {
 }
 
 // ---------- maps ----------
+group("Maps");
 
 const MAP = "HashMap<K,V>";
 

@@ -1,0 +1,22 @@
+{
+  "width": { "doc": "Width of the canvas in pixels, as set by size()." },
+  "height": { "doc": "Height of the canvas in pixels, as set by size()." },
+  "mouseX": { "doc": "Horizontal position of the mouse on the canvas, in whole pixels." },
+  "mouseY": { "doc": "Vertical position of the mouse on the canvas, in whole pixels." },
+  "pmouseX": { "doc": "Horizontal mouse position at the previous frame, in whole pixels." },
+  "pmouseY": { "doc": "Vertical mouse position at the previous frame, in whole pixels." },
+  "mousePressed": { "doc": "true while a mouse button is held down, otherwise false." },
+  "mouseButton": { "doc": "The mouse button last pressed: LEFT, CENTER or RIGHT." },
+  "key": { "doc": "The last key pressed, as a char. Special keys such as the arrows give CODED (65535); read keyCode for those." },
+  "keyCode": { "doc": "Code of the last key pressed. For special keys such as UP or ENTER it is their code; otherwise the upper-case character code." },
+  "keyPressed": { "doc": "true while any key is held down, otherwise false." },
+  "frameCount": { "doc": "Number of frames drawn so far. It is 1 during the first draw()." },
+  "frameRate": { "doc": "Frames per second measured over recent frames, as a float. The target is set with frameRate()." },
+  "focused": { "doc": "Whether the sketch has focus. In this version it is always true." },
+  "displayWidth": { "doc": "Width of the screen the sketch runs on, in pixels." },
+  "displayHeight": { "doc": "Height of the screen the sketch runs on, in pixels." },
+  "pixels": { "doc": "The canvas colours as an array, one per pixel, row by row. It is null until loadPixels() is called." },
+  "PImage.width": { "doc": "Width of the image in pixels." },
+  "PImage.height": { "doc": "Height of the image in pixels." },
+  "PImage.pixels": { "doc": "The image's colours as an array, one per pixel, row by row." }
+}

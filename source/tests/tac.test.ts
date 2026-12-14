@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { DivideByZero, evalOp, formatValue } from "../compiler/op.ts";
-import { printTac } from "../compiler/tac.ts";
+import { DivideByZero, evalOp, formatValue } from "../compiler/shared/op.ts";
+import { printTac } from "../compiler/tac/tac.ts";
 import { tac } from "./helpers.ts";
 
 const init = (source: string) => printTac(tac(source).functions[0]!);

@@ -1,6 +1,6 @@
 // Drawing, transforms, colour, text, timing, mouse and keyboard.
 import { expect, test } from "bun:test";
-import { createEnv, RuntimeError } from "../compiler/env.ts";
+import { createEnv, RuntimeError } from "../compiler/vm/env.ts";
 import { compile } from "../compiler/pipeline.ts";
 import { Painter } from "../runtime/painter.ts";
 import { Recorder } from "../runtime/recorder.ts";

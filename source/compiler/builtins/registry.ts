@@ -3,10 +3,10 @@
 // A parameter type may be generic: T, K and V stand for any one type (the same
 // everywhere in that signature) and "any" accepts every value. Methods of a
 // built-in type are named "String.length", with the object as first parameter.
-import type { Pos } from "../diagnostics.ts";
-import type { Env } from "../env.ts";
-import { RuntimeError } from "../env.ts";
-import { conversionCost, elementOf, isArray, splitGeneric, type Type } from "../types.ts";
+import type { Pos } from "../shared/diagnostics.ts";
+import type { Env } from "../vm/env.ts";
+import { RuntimeError } from "../vm/env.ts";
+import { conversionCost, elementOf, isArray, splitGeneric, type Type } from "../shared/types.ts";
 
 export type Impl = (env: Env, args: any[], pos: Pos, fn: Builtin) => any;
 export type Builtin = { name: string; params: Type[]; result: Type; graphics: boolean; impl: Impl; group?: string };

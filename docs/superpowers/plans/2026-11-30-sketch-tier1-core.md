@@ -67,7 +67,7 @@ for (const bad of ["@", "1.", "12abc", "2147483648", "#12", "a & b", "/* open"])
 }
 
 const w = new Diagnostics();
-const win = "﻿int a;\r\n\t@";
+const win = "\uFEFFint a;\r\n\t@";
 lex(win, w);
 expect(w.items.length).toBe(1);
 expect(w.render(win)).toBe("lexical error at 2:2: unknown character '@'\n    \t@\n    \t^\n");

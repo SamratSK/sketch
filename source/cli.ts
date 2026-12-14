@@ -1,11 +1,11 @@
 // Command-line entry. Run `bun run sketch` with no arguments for the usage.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { renderDiagnostic, sourceLines } from "./compiler/diagnostics.ts";
+import { renderDiagnostic, sourceLines } from "./compiler/shared/diagnostics.ts";
 import { dumps, type Phase } from "./compiler/dump.ts";
-import { createEnv } from "./compiler/env.ts";
+import { createEnv } from "./compiler/vm/env.ts";
 import { compile } from "./compiler/pipeline.ts";
-import { RuntimeError } from "./compiler/vm.ts";
+import { RuntimeError } from "./compiler/vm/vm.ts";
 import { Painter } from "./runtime/painter.ts";
 import { Recorder } from "./runtime/recorder.ts";
 import { start } from "./runtime/runner.ts";

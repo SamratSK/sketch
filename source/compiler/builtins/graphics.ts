@@ -4,13 +4,13 @@ import { CONSTANTS } from "../../runtime/constants.ts";
 import { DrawingError, type Painter } from "../../runtime/painter.ts";
 import type { PImage } from "../../runtime/image.ts";
 import { bezierPoint, bezierTangent, curvePoint, curveTangent } from "../../runtime/shapes.ts";
-import type { Pos } from "../diagnostics.ts";
-import { type Env, RuntimeError } from "../env.ts";
-import { formatValue } from "../op.ts";
-import type { Type } from "../types.ts";
+import type { Pos } from "../shared/diagnostics.ts";
+import { type Env, RuntimeError } from "../vm/env.ts";
+import { formatValue } from "../shared/op.ts";
+import type { Type } from "../shared/types.ts";
 import { constant, define, method, variable, group } from "./registry.ts";
 
-group("Drawing, colour, transforms and text");
+group("Canvas");
 
 for (const [name, value] of Object.entries(CONSTANTS)) constant(name, name === "CODED" ? "char" : "int", value);
 
@@ -48,6 +48,7 @@ variable("width", "int", (env) => env.painter.width, true);
 variable("height", "int", (env) => env.painter.height, true);
 
 // ---------- colour and style ----------
+group("Colour and style");
 
 // background, fill and stroke accept a gray level, three channels or a colour,
 // each with an optional transparency.
@@ -85,6 +86,7 @@ for (const part of ["red", "green", "blue", "alpha", "hue", "saturation", "brigh
 define("lerpColor", ["color", "color", "float"], "color", (_, [a, b, t]) => lerpColor(a, b, t));
 
 // ---------- shapes ----------
+group("Shapes");
 
 draws("point", floats(2), (p, [x, y]) => p.point(x, y));
 draws("line", floats(4), (p, [a, b, c, d]) => p.line(a, b, c, d));
@@ -124,6 +126,7 @@ draws("beginContour", [], (p) => p.beginContour());
 draws("endContour", [], (p) => p.endContour());
 
 // ---------- transforms ----------
+group("Transforms");
 
 draws("translate", floats(2), (p, [x, y]) => p.translate(x, y));
 draws("rotate", floats(1), (p, [a]) => p.rotate(a));
@@ -145,6 +148,7 @@ draws("smooth", [], () => {});
 draws("noSmooth", [], () => {});
 
 // ---------- images ----------
+group("Images and pixels");
 
 const some = (img: unknown) => {
   if (img === null) throw new DrawingError("the image is null");
@@ -168,6 +172,7 @@ draws("clip", floats(4), (p, [a, b, c, d]) => p.clip(a, b, c, d));
 draws("noClip", [], (p) => p.noClip());
 
 // ---------- text ----------
+group("Text and fonts");
 
 for (const type of ["String", "int", "char", "float"] as Type[]) {
   // Processing shows at most three decimals of a float.

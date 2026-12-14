@@ -1,0 +1,12 @@
+{
+  "join": { "doc": "Joins the strings of an array into one string, with the separator between each pair.", "params": [["values", "separator"], ["values", "separator"]] },
+  "split": { "doc": "Splits text at each occurrence of the separator and returns an array. The separator is matched literally, not as a pattern.", "params": [["text", "separator"], ["text", "separator"]] },
+  "splitTokens": { "doc": "Splits text into words at whitespace, or at any character of the delimiters, and drops empty pieces.", "params": [["text"], ["text", "delimiters"]] },
+  "trim": { "doc": "Returns the string without leading and trailing whitespace. For an array, trims each element and returns a new array.", "params": [["text"], ["values"]] },
+  "match": { "doc": "Finds the first match of a regular expression in the text and returns the match and its groups. Returns null if there is no match.", "params": [["text", "pattern"]] },
+  "matchAll": { "doc": "Returns every match of a regular expression, each as an array holding the match and its groups. Returns null if there is none.", "params": [["text", "pattern"]] },
+  "nf": { "doc": "Formats a number as text. An int is padded with zeros to the digit count; a float gets 3 decimals unless a number of decimals is given.", "params": [["value"], ["value", "digits"], ["value"], ["value", "decimals"], ["value", "left", "right"]] },
+  "nfc": { "doc": "Formats a number as text with commas between thousands. A float gets the given number of decimals.", "params": [["value"], ["value", "decimals"]] },
+  "nfp": { "doc": "Formats a number like nf(), adding a plus sign to non-negative values.", "params": [["value", "digits"], ["value", "left", "right"]] },
+  "nfs": { "doc": "Formats a number like nf(), adding a space in front of non-negative values so columns line up.", "params": [["value", "digits"], ["value", "left", "right"]] }
+}

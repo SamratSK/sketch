@@ -1,5 +1,5 @@
 // The messages between the page and the worker that runs the compiler.
-import type { Phase } from "../compiler/dump.ts";
+import type { Diagnostic } from "../compiler/shared/diagnostics.ts";
 import type { InputEvent } from "../runtime/system.ts";
 
 export type ToWorker =
@@ -15,9 +15,9 @@ export type ToWorker =
   | { type: "event"; event: InputEvent };
 
 export type FromWorker =
-  | { type: "compiled"; phases: Record<Phase, string>; errors: string }
+  | { type: "compiled"; diagnostics: Diagnostic[] }
   | { type: "output"; text: string }
-  | { type: "runtimeError"; text: string }
+  | { type: "runtimeError"; text: string; diagnostic?: Diagnostic } // none for an internal error
   | { type: "animating" }
   | { type: "waiting" } // for mouse or keyboard input
   | { type: "cursor"; name: string }

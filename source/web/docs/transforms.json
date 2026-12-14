@@ -1,0 +1,18 @@
+{
+  "translate": { "doc": "Moves the origin by (x, y) pixels for later drawing, on top of the current transform.", "params": [["x", "y"]] },
+  "rotate": { "doc": "Turns later drawing by an angle in radians around the origin. Positive angles turn clockwise on screen.", "params": [["angle"]] },
+  "scale": { "doc": "Scales later drawing by one factor, or by separate x and y factors.", "params": [["factor"], ["x", "y"]] },
+  "shearX": { "doc": "Skews later drawing along the x axis by an angle in radians.", "params": [["angle"]] },
+  "shearY": { "doc": "Skews later drawing along the y axis by an angle in radians.", "params": [["angle"]] },
+  "applyMatrix": { "doc": "Applies a 2 by 3 matrix on top of the current transform: x' = a x + b y + c and y' = d x + e y + f.", "params": [["a", "b", "c", "d", "e", "f"]] },
+  "resetMatrix": { "doc": "Removes all transforms, returning to the canvas coordinates.", "params": [[]] },
+  "printMatrix": { "doc": "Prints the current transform to the console as a 2 by 3 table with four decimals.", "params": [[]] },
+  "push": { "doc": "Saves the current transform and style, to be restored by pop().", "params": [[]] },
+  "pop": { "doc": "Restores the transform and style saved by the last push(). Without a matching push() it is an error.", "params": [[]] },
+  "pushMatrix": { "doc": "Saves the current transform only, to be restored by popMatrix().", "params": [[]] },
+  "popMatrix": { "doc": "Restores the transform saved by the last pushMatrix(). Without a matching push it is an error.", "params": [[]] },
+  "pushStyle": { "doc": "Saves the current colours, stroke, font and modes only, to be restored by popStyle().", "params": [[]] },
+  "popStyle": { "doc": "Restores the style saved by the last pushStyle(). Without a matching push it is an error.", "params": [[]] },
+  "smooth": { "doc": "Does nothing. The canvas always draws smoothly.", "params": [[]] },
+  "noSmooth": { "doc": "Does nothing. Smoothing cannot be turned off on this canvas.", "params": [[]] }
+}

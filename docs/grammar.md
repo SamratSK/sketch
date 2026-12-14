@@ -1,6 +1,6 @@
 # Sketch grammar
 
-Context-free grammar of the language. The parser (`source/compiler/parser.ts`)
+Context-free grammar of the language. The parser (`source/compiler/parser/parser.ts`)
 has one function per rule. `x*` means repeated, `x?` optional.
 
 ## Program and declarations

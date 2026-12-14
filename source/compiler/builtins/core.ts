@@ -1,11 +1,11 @@
 // Printing, input and conversions.
-import type { Pos } from "../diagnostics.ts";
-import { type Env, RuntimeError } from "../env.ts";
-import { formatValue, toInt } from "../op.ts";
-import { elementOf, type Type } from "../types.ts";
+import type { Pos } from "../shared/diagnostics.ts";
+import { type Env, RuntimeError } from "../vm/env.ts";
+import { formatValue, toInt } from "../shared/op.ts";
+import { elementOf, type Type } from "../shared/types.ts";
 import { define, group } from "./registry.ts";
 
-group("Printing, input and conversion");
+group("Printing");
 
 // ---------- printing ----------
 
@@ -19,6 +19,7 @@ define("printArray", ["T[]"], "void", (env, [list], _, fn) => {
 });
 
 // ---------- input ----------
+group("Input");
 
 function nextLine(env: Env, pos: Pos, what: string): string {
   const line = env.input.shift();
@@ -43,6 +44,7 @@ define("readFloat", [], "float", (env, _, pos) =>
 define("readString", [], "String", (env, _, pos) => nextLine(env, pos, "text"));
 
 // ---------- conversions ----------
+group("Conversion");
 // Conversions between numbers, such as int(2.5), are operations, not built-ins.
 
 /** Like Processing, text that is not a number gives 0 (int) or NaN (float). */

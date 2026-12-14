@@ -1,10 +1,10 @@
 // Numbers: calculation, trigonometry, random values and constants.
-import { RuntimeError } from "../env.ts";
-import { toInt } from "../op.ts";
-import type { Type } from "../types.ts";
+import { RuntimeError } from "../vm/env.ts";
+import { toInt } from "../shared/op.ts";
+import type { Type } from "../shared/types.ts";
 import { constant, define, group } from "./registry.ts";
 
-group("Math, random and noise");
+group("Math");
 
 const f = Math.fround;
 
@@ -61,6 +61,7 @@ real("map", 5, (v, a, b, c, d) => c! + ((v! - a!) / (b! - a!)) * (d! - c!));
 real("norm", 3, (v, low, high) => (v! - low!) / (high! - low!));
 
 // ---------- random values ----------
+group("Random and noise");
 
 /** Rounding to float must not reach the upper limit, which random() excludes. */
 function between(unit: number, low: number, high: number): number {

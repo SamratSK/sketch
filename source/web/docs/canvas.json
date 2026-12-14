@@ -1,0 +1,3 @@
+{
+  "size": { "doc": "Sets the canvas to width by height pixels, each from 1 to 4096, and resets the transform. Other sizes are a runtime error.", "params": [["width", "height"]] }
+}

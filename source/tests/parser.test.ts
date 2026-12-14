@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { printAst } from "../compiler/ast-printer.ts";
-import { Diagnostics } from "../compiler/diagnostics.ts";
+import { printAst } from "../compiler/parser/ast-printer.ts";
+import { Diagnostics } from "../compiler/shared/diagnostics.ts";
 import { parseSource } from "./helpers.ts";
 
 test("builds a tree that respects precedence", () => {

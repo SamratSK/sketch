@@ -1,0 +1,382 @@
+{
+  "image": {
+    "doc": "Draws an image at (x, y) at its own size, or at the given width and height. The longest form draws only the source rectangle from (u1, v1) to (u2, v2).",
+    "params": [
+      [
+        "img",
+        "x",
+        "y"
+      ],
+      [
+        "img",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      [
+        "img",
+        "x",
+        "y",
+        "width",
+        "height",
+        "u1",
+        "v1",
+        "u2",
+        "v2"
+      ]
+    ]
+  },
+  "imageMode": {
+    "doc": "Sets how image() and clip() read their numbers: CORNER (the default), CORNERS or CENTER.",
+    "params": [
+      [
+        "mode"
+      ]
+    ]
+  },
+  "tint": {
+    "doc": "Multiplies later images by a colour, given like fill(). Tinting with white leaves an image unchanged.",
+    "params": [
+      [
+        "gray"
+      ],
+      [
+        "gray",
+        "alpha"
+      ],
+      [
+        "red",
+        "green",
+        "blue"
+      ],
+      [
+        "red",
+        "green",
+        "blue",
+        "alpha"
+      ],
+      [
+        "c"
+      ],
+      [
+        "c",
+        "alpha"
+      ]
+    ]
+  },
+  "noTint": {
+    "doc": "Turns off tinting of images.",
+    "params": [
+      []
+    ]
+  },
+  "blendMode": {
+    "doc": "Sets how later drawing mixes with the canvas: BLEND (the default) or another mode such as ADD or MULTIPLY. SUBTRACT and REPLACE are an error here.",
+    "params": [
+      [
+        "mode"
+      ]
+    ]
+  },
+  "clip": {
+    "doc": "Limits later drawing to a rectangle, read according to imageMode(). Call noClip() to remove the limit.",
+    "params": [
+      [
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    ]
+  },
+  "noClip": {
+    "doc": "Removes the clipping rectangle set by clip().",
+    "params": [
+      []
+    ]
+  },
+  "createImage": {
+    "doc": "Makes a new image of width by height pixels that starts fully transparent. The third argument is ignored.",
+    "params": [
+      [
+        "width",
+        "height",
+        "fill"
+      ]
+    ]
+  },
+  "loadImage": {
+    "doc": "Returns a copy of an image added with the Files button. An unknown name is a runtime error, not null.",
+    "params": [
+      [
+        "name"
+      ]
+    ]
+  },
+  "requestImage": {
+    "doc": "Same as loadImage(): the image is found at once and is not loaded in the background.",
+    "params": [
+      [
+        "name"
+      ]
+    ]
+  },
+  "PImage.get": {
+    "doc": "Returns the colour of the pixel at (x, y), transparent black outside the image. With no arguments, a copy of the image; with four, a copy of a rectangle.",
+    "params": [
+      [
+        "x",
+        "y"
+      ],
+      [],
+      [
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    ]
+  },
+  "get": {
+    "doc": "Returns the colour of the canvas pixel at (x, y), a copy of the whole canvas, or a copy of a rectangle of it.",
+    "params": [
+      [
+        "x",
+        "y"
+      ],
+      [],
+      [
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    ]
+  },
+  "PImage.set": {
+    "doc": "Sets one pixel of this image to a colour, or draws another image at (x, y) over it. Pixels outside the image are ignored.",
+    "params": [
+      [
+        "x",
+        "y",
+        "c"
+      ],
+      [
+        "x",
+        "y",
+        "img"
+      ]
+    ]
+  },
+  "set": {
+    "doc": "Sets one canvas pixel to a colour, or draws an image onto the canvas at (x, y). Pixels outside the canvas are ignored.",
+    "params": [
+      [
+        "x",
+        "y",
+        "c"
+      ],
+      [
+        "x",
+        "y",
+        "img"
+      ]
+    ]
+  },
+  "PImage.filter": {
+    "doc": "Changes this image in place with a filter such as GRAY or BLUR. The optional amount sets the strength; THRESHOLD defaults to 0.5, POSTERIZE to 4, BLUR to 1.",
+    "params": [
+      [
+        "kind"
+      ],
+      [
+        "kind",
+        "amount"
+      ]
+    ]
+  },
+  "filter": {
+    "doc": "Changes the whole canvas in place with a filter such as GRAY or BLUR. The optional amount sets the strength: THRESHOLD 0.5, POSTERIZE 4, BLUR 1 by default.",
+    "params": [
+      [
+        "kind"
+      ],
+      [
+        "kind",
+        "amount"
+      ]
+    ]
+  },
+  "PImage.copy": {
+    "doc": "Copies a rectangle of another image, or of this image, onto a rectangle of this image, scaling as needed. With no arguments, returns a copy of this image.",
+    "params": [
+      [
+        "sx",
+        "sy",
+        "sw",
+        "sh",
+        "dx",
+        "dy",
+        "dw",
+        "dh"
+      ],
+      [
+        "src",
+        "sx",
+        "sy",
+        "sw",
+        "sh",
+        "dx",
+        "dy",
+        "dw",
+        "dh"
+      ],
+      []
+    ]
+  },
+  "copy": {
+    "doc": "Copies a rectangle of the canvas, or of an image, onto a rectangle of the canvas, scaling as needed.",
+    "params": [
+      [
+        "sx",
+        "sy",
+        "sw",
+        "sh",
+        "dx",
+        "dy",
+        "dw",
+        "dh"
+      ],
+      [
+        "src",
+        "sx",
+        "sy",
+        "sw",
+        "sh",
+        "dx",
+        "dy",
+        "dw",
+        "dh"
+      ]
+    ]
+  },
+  "PImage.blend": {
+    "doc": "Mixes a rectangle of another image, or of this image, onto a rectangle of this image using a blend mode such as ADD or SUBTRACT. Scales as needed.",
+    "params": [
+      [
+        "sx",
+        "sy",
+        "sw",
+        "sh",
+        "dx",
+        "dy",
+        "dw",
+        "dh",
+        "mode"
+      ],
+      [
+        "src",
+        "sx",
+        "sy",
+        "sw",
+        "sh",
+        "dx",
+        "dy",
+        "dw",
+        "dh",
+        "mode"
+      ]
+    ]
+  },
+  "blend": {
+    "doc": "Mixes a rectangle of the canvas, or of an image, onto a rectangle of the canvas using a blend mode such as ADD or SUBTRACT. Scales as needed.",
+    "params": [
+      [
+        "sx",
+        "sy",
+        "sw",
+        "sh",
+        "dx",
+        "dy",
+        "dw",
+        "dh",
+        "mode"
+      ],
+      [
+        "src",
+        "sx",
+        "sy",
+        "sw",
+        "sh",
+        "dx",
+        "dy",
+        "dw",
+        "dh",
+        "mode"
+      ]
+    ]
+  },
+  "blendColor": {
+    "doc": "Mixes the top colour onto the base colour with a blend mode and returns the result. REPLACE returns the top colour.",
+    "params": [
+      [
+        "base",
+        "top",
+        "mode"
+      ]
+    ]
+  },
+  "PImage.mask": {
+    "doc": "Sets the transparency of each pixel from the blue value of the matching pixel of another image, or from an int array. The sizes must match.",
+    "params": [
+      [
+        "source"
+      ],
+      [
+        "values"
+      ]
+    ]
+  },
+  "PImage.resize": {
+    "doc": "Resizes this image in place to width by height pixels, with nearest-neighbour sampling. A side of 0 keeps the proportions.",
+    "params": [
+      [
+        "width",
+        "height"
+      ]
+    ]
+  },
+  "PImage.loadPixels": {
+    "doc": "Does nothing. An image's pixels are always available.",
+    "params": [
+      []
+    ]
+  },
+  "PImage.updatePixels": {
+    "doc": "Marks the image as changed after its pixels array has been edited directly.",
+    "params": [
+      []
+    ]
+  },
+  "PImage.save": {
+    "doc": "Saves a copy of the image as a picture file offered for download. A sketch may save at most 200 files.",
+    "params": [
+      [
+        "name"
+      ]
+    ]
+  },
+  "loadPixels": {
+    "doc": "Copies the canvas colours into the pixels array, one colour per pixel, row by row.",
+    "params": [
+      []
+    ]
+  },
+  "updatePixels": {
+    "doc": "Writes the pixels array back to the canvas. Calling it before loadPixels() is an error.",
+    "params": [
+      []
+    ]
+  }
+}

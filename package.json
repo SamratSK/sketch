@@ -12,5 +12,9 @@
   "devDependencies": {
     "@types/bun": "^1.4.5",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dockview-core": "8.9.1",
+    "monaco-editor": "^0.58.0"
   }
 }

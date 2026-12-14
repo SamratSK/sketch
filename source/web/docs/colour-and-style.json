@@ -1,0 +1,23 @@
+{
+  "background": { "doc": "Fills the whole canvas with a colour, given as gray, RGB, RGBA or a colour value. The canvas stays opaque, so alpha has no effect.", "params": [["gray"], ["gray", "alpha"], ["red", "green", "blue"], ["red", "green", "blue", "alpha"], ["c"], ["c", "alpha"]] },
+  "fill": { "doc": "Sets the colour used to fill shapes and text from now on. Takes the same forms as background().", "params": [["gray"], ["gray", "alpha"], ["red", "green", "blue"], ["red", "green", "blue", "alpha"], ["c"], ["c", "alpha"]] },
+  "stroke": { "doc": "Sets the colour of outlines and lines from now on. Takes the same forms as background(). A stroke weight of 0 hides outlines.", "params": [["gray"], ["gray", "alpha"], ["red", "green", "blue"], ["red", "green", "blue", "alpha"], ["c"], ["c", "alpha"]] },
+  "clear": { "doc": "Clears the whole canvas to opaque black, ignoring the current fill, stroke and transform.", "params": [[]] },
+  "noFill": { "doc": "Turns off filling of shapes until fill() is called again.", "params": [[]] },
+  "noStroke": { "doc": "Turns off outlines of shapes until stroke() is called again.", "params": [[]] },
+  "strokeWeight": { "doc": "Sets the width of lines and outlines in pixels. Must not be negative; 0 hides outlines.", "params": [["weight"]] },
+  "strokeCap": { "doc": "Sets the look of line ends: ROUND (the default), SQUARE for flat ends, or PROJECT for square ends that reach past the end point.", "params": [["kind"]] },
+  "strokeJoin": { "doc": "Sets the look of line corners: MITER (the default), BEVEL for flattened corners, or ROUND.", "params": [["kind"]] },
+  "rectMode": { "doc": "Sets how rect() and square() read their numbers: CORNER (the default), CORNERS, CENTER or RADIUS.", "params": [["mode"]] },
+  "ellipseMode": { "doc": "Sets how circle(), ellipse() and arc() read their numbers: CENTER (the default), CORNER, CORNERS or RADIUS.", "params": [["mode"]] },
+  "colorMode": { "doc": "Sets the colour mode to RGB or HSB, and optionally the largest value of each channel. Any other mode is an error.", "params": [["mode"], ["mode", "max"], ["mode", "max1", "max2", "max3"], ["mode", "max1", "max2", "max3", "maxAlpha"]] },
+  "color": { "doc": "Makes a colour from gray, RGB or RGBA numbers in the current colour mode, or gives a colour a new alpha. Returns the colour as a color value.", "params": [["gray"], ["gray", "alpha"], ["red", "green", "blue"], ["red", "green", "blue", "alpha"], ["c", "alpha"]] },
+  "red": { "doc": "Returns the red part of a colour, from 0 up to the red range maximum (255 by default).", "params": [["c"]] },
+  "green": { "doc": "Returns the green part of a colour, from 0 up to the green range maximum (255 by default).", "params": [["c"]] },
+  "blue": { "doc": "Returns the blue part of a colour, from 0 up to the blue range maximum (255 by default).", "params": [["c"]] },
+  "alpha": { "doc": "Returns the transparency of a colour, from 0 up to the alpha range maximum (255 by default).", "params": [["c"]] },
+  "hue": { "doc": "Returns the hue of a colour, from 0 up to the first colour range maximum.", "params": [["c"]] },
+  "saturation": { "doc": "Returns the saturation of a colour, from 0 up to the second colour range maximum.", "params": [["c"]] },
+  "brightness": { "doc": "Returns the brightness of a colour, from 0 up to the third colour range maximum.", "params": [["c"]] },
+  "lerpColor": { "doc": "Returns the colour a fraction t of the way from a to b. t is clamped to 0 to 1, and every channel including alpha is mixed.", "params": [["a", "b", "t"]] }
+}

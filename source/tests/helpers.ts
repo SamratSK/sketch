@@ -1,13 +1,13 @@
 import { expect } from "bun:test";
 import { main } from "../cli.ts";
-import { check } from "../compiler/checker.ts";
-import { createEnv } from "../compiler/env.ts";
-import { Diagnostics } from "../compiler/diagnostics.ts";
-import { lex } from "../compiler/lexer.ts";
-import { parse } from "../compiler/parser.ts";
+import { check } from "../compiler/semantic/checker.ts";
+import { createEnv } from "../compiler/vm/env.ts";
+import { Diagnostics } from "../compiler/shared/diagnostics.ts";
+import { lex } from "../compiler/lexer/lexer.ts";
+import { parse } from "../compiler/parser/parser.ts";
 import { compile } from "../compiler/pipeline.ts";
-import { generateTac } from "../compiler/tacgen.ts";
-import { Vm } from "../compiler/vm.ts";
+import { generateTac } from "../compiler/tac/tacgen.ts";
+import { Vm } from "../compiler/vm/vm.ts";
 import { Painter } from "../runtime/painter.ts";
 import { Recorder } from "../runtime/recorder.ts";
 

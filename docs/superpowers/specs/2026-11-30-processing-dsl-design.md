@@ -20,13 +20,13 @@ cap the scope.
   symbol table, three-address code (TAC), optimization, target code, errors.
 - Programs that read like Processing.
 - A web page to write a program, run it, and inspect every compiler phase.
-- Everything between source and screen is our own code: no parser generators, no
-  runtime libraries.
+- Everything between source and screen is our own code: no parser generators,
+  and no libraries apart from the page's text editor and panel layout.
 
 ## Non-goals
 
 - Running real Processing sketches unchanged.
-- A full IDE: the editor is a plain text box.
+- A full IDE: no project files or debugger.
 - A server: the compiler and virtual machine run in the browser.
 - 3D (`box`, `sphere`, camera, lights, materials): it means writing a 3D
   renderer.
@@ -43,7 +43,8 @@ cap the scope.
 ## Constraints
 
 - TypeScript, run, tested and bundled with Bun. Development dependencies only
-  `typescript` and `@types/bun`.
+  `typescript` and `@types/bun`; the page also uses `monaco-editor` and
+  `dockview-core`.
 - The brief *recommends* C/C++, Java or Python. TypeScript needs the faculty's
   agreement.
 - Brief: at least 2 optimizations with before/after evidence; lexical, syntax
@@ -102,12 +103,22 @@ source -> Lexer -> tokens -> Parser -> AST -> Semantic analysis + symbol table
 
 ## Web interface
 
-One static page: editor, Run and Stop, canvas, console, an input box that
-supplies lines to `readInt`/`readFloat`, an optimization switch, and tabs for
-tokens, AST, symbol table, TAC, optimized TAC, target code and errors.
+One static site with four routes (History API, not `#` addresses):
 
-Compiling and running happen in a Web Worker, so an endless loop never freezes
-the page and Stop ends it. Mouse and keyboard events (tier 3) are sent to the
+- `/`: what Sketch is, the stages and the examples.
+- `/playground`: a workspace of movable, resizable panels: a Monaco editor
+  themed from the site's colours with completion, hover, parameter help and
+  errors as you type; canvas, console, an input box that supplies lines to
+  `readInt`/`readFloat`, and files. Run, Stop and an optimization switch.
+- `/compiler/<stage>`: the same kind of workspace, editor beside the stages,
+  updating as you type: tokens as chips, the syntax tree, symbol cards, TAC and
+  target code cards, a before and after comparison and error cards, each with a
+  switch to the plain text the command line prints.
+- `/reference/<section>`: the language and every built-in, read from the
+  compiler's own tables, with search.
+
+Running happens in a Web Worker, so an endless loop never freezes the page and
+Stop ends it; the compiler views compile in the page, which always ends. Mouse and keyboard events (tier 3) are sent to the
 worker. The build is static files that any static host, including GitHub Pages,
 can serve.
 

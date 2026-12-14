@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { check } from "../compiler/checker.ts";
-import { Diagnostics } from "../compiler/diagnostics.ts";
+import { check } from "../compiler/semantic/checker.ts";
+import { Diagnostics } from "../compiler/shared/diagnostics.ts";
 import { parseSource } from "./helpers.ts";
 
 function checked(source: string) {

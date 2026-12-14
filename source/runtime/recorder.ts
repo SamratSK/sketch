@@ -1,5 +1,5 @@
 // A surface that writes down every drawing call. Used by tests and the command line.
-import { formatValue } from "../compiler/op.ts";
+import { formatValue } from "../compiler/shared/op.ts";
 import { BLENDS, blit, getPixel, newImage, type PImage, setPixel } from "./image.ts";
 import type { Box, Font, Matrix, PathStep, Style, Surface } from "./surface.ts";
 

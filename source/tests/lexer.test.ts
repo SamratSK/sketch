@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { Diagnostics } from "../compiler/diagnostics.ts";
-import { lex } from "../compiler/lexer.ts";
+import { Diagnostics } from "../compiler/shared/diagnostics.ts";
+import { lex } from "../compiler/lexer/lexer.ts";
 
 test("lexes keywords, literals, operators and skips comments", () => {
   const d = new Diagnostics();
@@ -29,7 +29,7 @@ test("lexes strings, characters and long operators", () => {
 
 test("accepts BOM, CRLF and tabs, and renders a caret", () => {
   const d = new Diagnostics();
-  const source = "﻿int a;\r\n\t@";
+  const source = "\uFEFFint a;\r\n\t@";
   lex(source, d);
   expect(d.items.length).toBe(1);
   expect(d.render(source)).toBe("lexical error at 2:2: unknown character '@'\n    \t@\n    \t^\n");

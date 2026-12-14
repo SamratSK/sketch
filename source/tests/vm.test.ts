@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
-import { printCode } from "../compiler/code.ts";
+import { printCode } from "../compiler/codegen/code.ts";
 import { compile } from "../compiler/pipeline.ts";
-import { RuntimeError } from "../compiler/vm.ts";
+import { RuntimeError } from "../compiler/vm/vm.ts";
 import { run } from "./helpers.ts";
 
 test("runs the brief example", () => {

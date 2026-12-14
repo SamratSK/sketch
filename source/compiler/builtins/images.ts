@@ -7,13 +7,13 @@ import {
   region, resizeImage, setPixel,
 } from "../../runtime/image.ts";
 import { DrawingError, type Graphics, Painter } from "../../runtime/painter.ts";
-import type { Pos } from "../diagnostics.ts";
-import { type Env, RuntimeError } from "../env.ts";
-import { formatValue } from "../op.ts";
-import type { Type } from "../types.ts";
+import type { Pos } from "../shared/diagnostics.ts";
+import { type Env, RuntimeError } from "../vm/env.ts";
+import { formatValue } from "../shared/op.ts";
+import type { Type } from "../shared/types.ts";
 import { constant, define, method, property, variable, group } from "./registry.ts";
 
-group("Images, pixels and files");
+group("Images and pixels");
 
 for (const [name, value] of Object.entries({ ...FILTERS, ...BLENDS, ARGB: 2, ALPHA: 4 })) constant(name, "int", value);
 
@@ -119,6 +119,7 @@ define("updatePixels", [], "void", (env, _, pos) => {
 variable("pixels", "color[]", (env) => env.painter.pixels, true);
 
 // ---------- saving pictures ----------
+group("Saving pictures");
 
 define("save", ["String"], "void", (env, [name], pos) => save(env, { name, content: env.painter.snapshot() }, pos), true);
 function saveFrame(env: Env, pattern: string, pos: Pos): void {
@@ -129,6 +130,7 @@ define("saveFrame", [], "void", (env, _, pos) => saveFrame(env, "screen-####.png
 define("saveFrame", ["String"], "void", (env, [name], pos) => saveFrame(env, name, pos), true);
 
 // ---------- off-screen graphics ----------
+group("Off-screen graphics");
 
 define("createGraphics", ["int", "int"], "PGraphics", (env, [w, h], pos) =>
   attempt(pos, () => {
@@ -146,6 +148,7 @@ method("PGraphics", "endDraw", [], "void", (_, [g]) => {
 });
 
 // ---------- text and byte files ----------
+group("Files");
 
 /** Like Processing, a missing file gives null and a message. */
 function open(env: Env, name: string): string | number[] | undefined {

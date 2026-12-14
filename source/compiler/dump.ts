@@ -1,9 +1,9 @@
 // A printable view of what each phase produced, for the web page and the CLI.
-import { printAst } from "./ast-printer.ts";
-import { printCode } from "./code.ts";
+import { printAst } from "./parser/ast-printer.ts";
+import { printCode } from "./codegen/code.ts";
 import type { Compilation } from "./pipeline.ts";
-import { printTac, type TacProgram } from "./tac.ts";
-import type { Token } from "./token.ts";
+import { printTac, type TacProgram } from "./tac/tac.ts";
+import type { Token } from "./lexer/token.ts";
 
 export type Phase = "tokens" | "ast" | "symbols" | "tac" | "optimized" | "asm";
 

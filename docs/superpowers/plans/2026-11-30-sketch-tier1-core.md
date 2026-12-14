@@ -19,7 +19,7 @@
 - Files end in `.sk`. Folders: `source/`, `testcases/`, `outputs/`, `screenshots/`, `README.md`.
 - Errors are lexical, syntax, semantic or runtime, each with line, column, source line and caret. No target code if any compile error exists.
 - Every program behaves identically with and without optimization.
-- Commit messages end with `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`. Do not push.
+- Do not push.
 
 ## Review Focus
 
